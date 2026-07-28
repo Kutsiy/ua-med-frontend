@@ -14,5 +14,6 @@ export interface MedicineItem {
   reviews: number;
   inStock: boolean;
   pharmaciesCount: number;
-  distance: number; // in km
+  distance: number;
+  pharmacyName?: string;
 }

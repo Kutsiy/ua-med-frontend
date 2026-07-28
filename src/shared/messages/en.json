@@ -206,6 +206,8 @@
     "showResults": "Show ({count})",
     "searchFilterPlaceholder": "Search...",
     "priceFrom": "Price from",
+    "priceLabel": "PRICE",
+    "details": "Details",
     "consultationFrom": "Consultation from",
     "pharmaciesCount": "{count} pharmacies",
     "outOfStock": "Out of stock",

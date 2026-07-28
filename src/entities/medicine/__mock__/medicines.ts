@@ -18,6 +18,7 @@ export const MEDICINES: MedicineItem[] = [
     inStock: true,
     pharmaciesCount: 214,
     distance: 0.4,
+    pharmacyName: 'Подорожник',
   },
   {
     id: 'paracetamol',
@@ -36,6 +37,7 @@ export const MEDICINES: MedicineItem[] = [
     inStock: true,
     pharmaciesCount: 356,
     distance: 0.8,
+    pharmacyName: 'Бажаємо Здоров’я',
   },
   {
     id: 'amoxil',
@@ -54,6 +56,7 @@ export const MEDICINES: MedicineItem[] = [
     inStock: true,
     pharmaciesCount: 178,
     distance: 1.2,
+    pharmacyName: 'Аптека Доброго Дня',
   },
   {
     id: 'vitaminD3',
@@ -72,6 +75,7 @@ export const MEDICINES: MedicineItem[] = [
     inStock: true,
     pharmaciesCount: 142,
     distance: 0.5,
+    pharmacyName: 'Аптека Здоров’я',
   },
   {
     id: 'analgin',
@@ -90,6 +94,7 @@ export const MEDICINES: MedicineItem[] = [
     inStock: false,
     pharmaciesCount: 0,
     distance: 3.5,
+    pharmacyName: 'АНЦ',
   },
   {
     id: 'aspirin',
@@ -108,6 +113,7 @@ export const MEDICINES: MedicineItem[] = [
     inStock: true,
     pharmaciesCount: 280,
     distance: 0.9,
+    pharmacyName: 'Подорожник',
   },
   {
     id: 'ascorbic',
@@ -126,6 +132,7 @@ export const MEDICINES: MedicineItem[] = [
     inStock: true,
     pharmaciesCount: 420,
     distance: 0.3,
+    pharmacyName: 'Аптека низьких цін',
   },
   {
     id: 'suprastin',
@@ -144,6 +151,7 @@ export const MEDICINES: MedicineItem[] = [
     inStock: true,
     pharmaciesCount: 165,
     distance: 1.5,
+    pharmacyName: 'Бажаємо Здоров’я',
   },
   {
     id: 'loratadine',
@@ -162,5 +170,6 @@ export const MEDICINES: MedicineItem[] = [
     inStock: true,
     pharmaciesCount: 230,
     distance: 0.7,
+    pharmacyName: 'Аптека Доброго Дня',
   },
 ];

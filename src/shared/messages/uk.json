@@ -206,6 +206,8 @@
     "showResults": "Показати ({count})",
     "searchFilterPlaceholder": "Пошук...",
     "priceFrom": "Ціна від",
+    "priceLabel": "ЦІНА",
+    "details": "Деталі",
     "consultationFrom": "Консультація від",
     "pharmaciesCount": "{count} аптек",
     "outOfStock": "Немає в наявності",
