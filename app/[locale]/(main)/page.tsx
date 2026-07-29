@@ -1,4 +1,11 @@
-import { Hero, PopularSearches, MedicinePreview, NearbyPharmacies, DoctorsToday, HowItWorks } from '@/src/widgets';
+import {
+  Hero,
+  PopularSearches,
+  MedicinePreview,
+  NearbyPharmacies,
+  DoctorsToday,
+  HowItWorks,
+} from '@/src/widgets';
 
 export default function Page() {
   return (
@@ -12,8 +19,3 @@ export default function Page() {
     </>
   );
 }
-
-
-
-
-

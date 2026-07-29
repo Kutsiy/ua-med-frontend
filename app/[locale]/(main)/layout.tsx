@@ -25,8 +25,6 @@ type Props = {
   params: Promise<{ locale: string }>;
 };
 
-
-
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
