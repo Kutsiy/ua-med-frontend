@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { HelpCircle, ChevronDown } from 'lucide-react';
 import { MedicineFaqItem } from '@/src/entities/medicine';
 
@@ -28,6 +29,7 @@ const FAQS: MedicineFaqItem[] = [
 ];
 
 export function MedicineFaq() {
+  const t = useTranslations('MedicineDetails.faq');
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   const toggle = (idx: number) => {
@@ -39,7 +41,7 @@ export function MedicineFaq() {
       <div className="flex items-center gap-2 border-b border-border pb-4">
         <HelpCircle className="h-5 w-5 text-brand-green" />
         <h2 className="text-xl font-extrabold text-foreground tracking-tight">
-          Поширені запитання про препарат
+          {t('title')}
         </h2>
       </div>
 

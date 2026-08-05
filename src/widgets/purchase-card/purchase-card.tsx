@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { ShoppingBag, MapPin, CheckCircle2, Truck, Plus, Minus, Check } from 'lucide-react';
 import { MedicineDetail } from '@/src/entities/medicine';
 
@@ -9,6 +10,7 @@ interface PurchaseCardProps {
 }
 
 export function PurchaseCard({ medicine }: PurchaseCardProps) {
+  const t = useTranslations('MedicineDetails.purchase');
   const [selectedDosage, setSelectedDosage] = useState(
     medicine.dosagesAvailable?.[2] || medicine.dosage || '400 мг №24',
   );
@@ -25,6 +27,8 @@ export function PurchaseCard({ medicine }: PurchaseCardProps) {
 
   const totalPrice = (medicine.minPrice * quantity).toFixed(0);
 
+  const actualPharmaciesCount = medicine.pharmacyPrices?.length || medicine.pharmaciesCount || 0;
+
   const handleReserve = () => {
     setReserved(true);
     setTimeout(() => setReserved(false), 3000);
@@ -34,22 +38,22 @@ export function PurchaseCard({ medicine }: PurchaseCardProps) {
     <div className="rounded-2xl border border-border bg-card p-6 shadow-md shadow-brand-green/5">
       <div className="flex items-baseline justify-between border-b border-border pb-4">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-text-muted">Ціна від</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-text-muted">{t('priceFrom')}</span>
           <div className="flex items-baseline gap-2">
             <span className="text-3xl font-black text-brand-green tracking-tight">{totalPrice} ₴</span>
             {medicine.maxPrice > medicine.minPrice && (
-              <span className="text-xs text-text-muted">до {medicine.maxPrice * quantity} ₴</span>
+              <span className="text-xs text-text-muted">{t('priceTo', { price: medicine.maxPrice * quantity })}</span>
             )}
           </div>
         </div>
         <div className="rounded-lg bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-600 border border-emerald-500/20">
-          В наявності
+          {t('inStock')}
         </div>
       </div>
 
       {medicine.dosagesAvailable && medicine.dosagesAvailable.length > 0 && (
         <div className="mt-4">
-          <label className="block text-xs font-semibold text-text-muted mb-2">Форма та фасування:</label>
+          <label className="block text-xs font-semibold text-text-muted mb-2">{t('dosageForm')}</label>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             {medicine.dosagesAvailable.map((dos) => {
               const active = selectedDosage === dos;
@@ -73,7 +77,7 @@ export function PurchaseCard({ medicine }: PurchaseCardProps) {
 
       <div className="mt-5 space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-text-muted">Кількість у замовленні:</span>
+          <span className="text-xs font-semibold text-text-muted">{t('quantityLabel')}</span>
           <div className="flex items-center gap-2 rounded-xl border border-border bg-accent/40 p-1">
             <button
               onClick={decreaseQuantity}
@@ -105,12 +109,12 @@ export function PurchaseCard({ medicine }: PurchaseCardProps) {
           {reserved ? (
             <>
               <Check className="h-5 w-5" />
-              Заброньовано!
+              {t('reservedBtn')}
             </>
           ) : (
             <>
               <ShoppingBag className="h-5 w-5" />
-              Забронювати в аптеці
+              {t('reserveBtn')}
             </>
           )}
         </button>
@@ -120,16 +124,16 @@ export function PurchaseCard({ medicine }: PurchaseCardProps) {
         <div className="flex items-center gap-2.5">
           <MapPin className="h-4 w-4 shrink-0 text-brand-green" />
           <span>
-            Знайдено в <strong className="text-foreground">{medicine.pharmaciesCount} аптеках</strong> вашого міста
+            {t('pharmaciesFound', { count: actualPharmaciesCount })}
           </span>
         </div>
         <div className="flex items-center gap-2.5">
           <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
-          <span>Безкоштовний самовивіз через 15 хвилин</span>
+          <span>{t('freePickup')}</span>
         </div>
         <div className="flex items-center gap-2.5">
           <Truck className="h-4 w-4 shrink-0 text-brand-green" />
-          <span>Можлива кур’єрська доставка від 60 ₴</span>
+          <span>{t('courierDelivery')}</span>
         </div>
       </div>
     </div>

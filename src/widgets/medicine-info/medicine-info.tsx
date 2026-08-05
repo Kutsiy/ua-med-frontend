@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import {
   FileText,
   CheckCircle2,
@@ -19,22 +20,23 @@ interface MedicineInfoProps {
 }
 
 export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
+  const t = useTranslations('MedicineDetails.info');
   const [activeTab, setActiveTab] = useState<string>('indications');
   const [showMoreSideEffects, setShowMoreSideEffects] = useState(false);
 
   const TABS = [
-    { id: 'indications', label: 'Показання', icon: CheckCircle2 },
-    { id: 'dosage', label: 'Дозування та спосіб застосування', icon: BookOpen },
-    { id: 'contraindications', label: 'Протипоказання', icon: ShieldAlert },
-    { id: 'description', label: 'Опис та механізм дії', icon: Info },
-    { id: 'activeSubstance', label: 'Діюча речовина та АТХ', icon: Pill },
-    { id: 'warnings', label: 'Застереження', icon: AlertTriangle },
-    { id: 'pregnancy', label: 'Вагітність та лактація', icon: ShieldCheck },
-    { id: 'sideEffects', label: 'Побічні реакції', icon: AlertCircle },
-    { id: 'interactions', label: 'Взаємодія з ліками', icon: FileText },
-    { id: 'overdose', label: 'Передозування', icon: AlertTriangle },
-    { id: 'storage', label: 'Зберігання та придатність', icon: FileText },
-    { id: 'manufacturer', label: 'Виробник та реєстрація', icon: FileText },
+    { id: 'indications', label: t('tabs.indications'), icon: CheckCircle2 },
+    { id: 'dosage', label: t('tabs.dosage'), icon: BookOpen },
+    { id: 'contraindications', label: t('tabs.contraindications'), icon: ShieldAlert },
+    { id: 'description', label: t('tabs.description'), icon: Info },
+    { id: 'activeSubstance', label: t('tabs.activeSubstance'), icon: Pill },
+    { id: 'warnings', label: t('tabs.warnings'), icon: AlertTriangle },
+    { id: 'pregnancy', label: t('tabs.pregnancy'), icon: ShieldCheck },
+    { id: 'sideEffects', label: t('tabs.sideEffects'), icon: AlertCircle },
+    { id: 'interactions', label: t('tabs.interactions'), icon: FileText },
+    { id: 'overdose', label: t('tabs.overdose'), icon: AlertTriangle },
+    { id: 'storage', label: t('tabs.storage'), icon: FileText },
+    { id: 'manufacturer', label: t('tabs.manufacturer'), icon: FileText },
   ];
 
   return (
@@ -42,7 +44,7 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
       <div className="flex items-center gap-2 border-b border-border pb-4">
         <FileText className="h-5 w-5 text-brand-green" />
         <h2 className="text-xl font-extrabold text-foreground tracking-tight">
-          Медична інструкція
+          {t('title')}
         </h2>
       </div>
 
@@ -72,7 +74,7 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
       <div className="mt-5">
         {activeTab === 'indications' && (
           <div className="space-y-3 animate-in fade-in-50 duration-200">
-            <h3 className="text-sm font-bold text-foreground">Показання до застосування:</h3>
+            <h3 className="text-sm font-bold text-foreground">{t('headings.indications')}</h3>
             <ul className="space-y-2 text-xs text-foreground/90">
               {medicine.indications.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2">
@@ -87,13 +89,13 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
         {activeTab === 'dosage' && (
           <div className="space-y-4 animate-in fade-in-50 duration-200">
             <div>
-              <h3 className="text-sm font-bold text-foreground mb-1">Режим дозування:</h3>
+              <h3 className="text-sm font-bold text-foreground mb-1">{t('headings.dosageRegimen')}</h3>
               <p className="text-xs text-foreground/90 leading-relaxed rounded-xl bg-accent/30 p-4 border border-border/50">
                 {medicine.dosageRegimen || medicine.dosageAndAdministration}
               </p>
             </div>
             <div>
-              <h3 className="text-sm font-bold text-foreground mb-1">Спосіб застосування:</h3>
+              <h3 className="text-sm font-bold text-foreground mb-1">{t('headings.applicationMethod')}</h3>
               <p className="text-xs text-foreground/90 leading-relaxed rounded-xl bg-accent/30 p-4 border border-border/50">
                 {medicine.applicationMethod ||
                   'Приймати внутрішньо, після їжі, запиваючи водою. Не розжовувати. При шлунковому дискомфорті приймати під час їжі.'}
@@ -104,7 +106,7 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
 
         {activeTab === 'contraindications' && (
           <div className="space-y-3 animate-in fade-in-50 duration-200">
-            <h3 className="text-sm font-bold text-rose-600 dark:text-rose-400">Протипоказання:</h3>
+            <h3 className="text-sm font-bold text-rose-600 dark:text-rose-400">{t('headings.contraindications')}</h3>
             <ul className="space-y-2 text-xs text-foreground/90">
               {medicine.contraindications.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2 text-rose-600 dark:text-rose-400">
@@ -119,14 +121,14 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
         {activeTab === 'description' && (
           <div className="space-y-4 animate-in fade-in-50 duration-200">
             <div>
-              <h3 className="text-sm font-bold text-foreground mb-1">Загальний опис:</h3>
+              <h3 className="text-sm font-bold text-foreground mb-1">{t('headings.generalDescription')}</h3>
               <p className="text-xs text-foreground/90 leading-relaxed rounded-xl bg-accent/30 p-4 border border-border/50">
                 {medicine.description}
               </p>
             </div>
             {medicine.mechanismOfAction && (
               <div>
-                <h3 className="text-sm font-bold text-foreground mb-1">Механізм дії:</h3>
+                <h3 className="text-sm font-bold text-foreground mb-1">{t('headings.mechanismOfAction')}</h3>
                 <p className="text-xs text-foreground/90 leading-relaxed rounded-xl bg-accent/30 p-4 border border-border/50">
                   {medicine.mechanismOfAction}
                 </p>
@@ -139,15 +141,15 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
           <div className="space-y-3 text-xs animate-in fade-in-50 duration-200">
             <div className="rounded-xl bg-accent/30 p-4 border border-border/50 space-y-2">
               <p>
-                <strong className="text-foreground">Діюча речовина:</strong>{' '}
+                <strong className="text-foreground">{t('labels.activeSubstance')}</strong>{' '}
                 <span className="font-bold text-brand-green">{medicine.activeSubstance}</span>
               </p>
               <p>
-                <strong className="text-foreground">Код АТХ:</strong> {medicine.atxCode || 'M01AE01'}
+                <strong className="text-foreground">{t('labels.atxCode')}</strong> {medicine.atxCode || 'M01AE01'}
               </p>
               {medicine.pharmaGroup && (
                 <p>
-                  <strong className="text-foreground">Фармакотерапевтична група:</strong>{' '}
+                  <strong className="text-foreground">{t('labels.pharmaGroup')}</strong>{' '}
                   {medicine.pharmaGroup}
                 </p>
               )}
@@ -157,7 +159,7 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
 
         {activeTab === 'warnings' && (
           <div className="space-y-3 animate-in fade-in-50 duration-200">
-            <h3 className="text-sm font-bold text-amber-600 dark:text-amber-400">Особливості застосування та застереження:</h3>
+            <h3 className="text-sm font-bold text-amber-600 dark:text-amber-400">{t('headings.warnings')}</h3>
             <ul className="space-y-2 text-xs text-foreground/90">
               {(medicine.warnings || [
                 'З обережністю застосовувати у пацієнтів із захворюваннями шлунково-кишкового тракту.',
@@ -176,12 +178,12 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
           <div className="space-y-3 text-xs animate-in fade-in-50 duration-200">
             <div className="rounded-xl bg-accent/30 p-4 border border-border/50 space-y-2">
               <p>
-                <strong className="text-foreground">Вагітність:</strong>{' '}
+                <strong className="text-foreground">{t('labels.pregnancy')}</strong>{' '}
                 {medicine.pregnancy ||
                   'Прийом у III триместрі вагітності протипоказаний. У I-II триместрі — лише за призначенням лікаря.'}
               </p>
               <p>
-                <strong className="text-foreground">Годування груддю:</strong>{' '}
+                <strong className="text-foreground">{t('labels.breastfeeding')}</strong>{' '}
                 {medicine.breastfeeding ||
                   'Ібупрофен проникає у грудне молоко у незначній кількості. Короткочасний прийом зазвичай не потребує припинення годування.'}
               </p>
@@ -191,7 +193,7 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
 
         {activeTab === 'sideEffects' && (
           <div className="space-y-3 text-xs animate-in fade-in-50 duration-200">
-            <h3 className="text-sm font-bold text-foreground">Можливі побічні реакції:</h3>
+            <h3 className="text-sm font-bold text-foreground">{t('headings.sideEffects')}</h3>
             <div className="space-y-2 leading-relaxed">
               {medicine.sideEffects.map((se, idx) => (
                 <p key={idx}>{se}</p>
@@ -208,14 +210,14 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
               onClick={() => setShowMoreSideEffects(!showMoreSideEffects)}
               className="inline-flex items-center gap-1 text-xs font-semibold text-brand-green hover:underline cursor-pointer pt-1"
             >
-              <span>{showMoreSideEffects ? 'Згорнути' : 'Читати далі'}</span>
+              <span>{showMoreSideEffects ? t('showLess') : t('showMore')}</span>
             </button>
           </div>
         )}
 
         {activeTab === 'interactions' && (
           <div className="space-y-3 animate-in fade-in-50 duration-200">
-            <h3 className="text-sm font-bold text-foreground">Взаємодія з іншими лікарськими засобами:</h3>
+            <h3 className="text-sm font-bold text-foreground">{t('headings.interactions')}</h3>
             <ul className="space-y-1.5 text-xs text-foreground/90 list-disc pl-4">
               {(
                 medicine.drugInteractions || [
@@ -233,7 +235,7 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
 
         {activeTab === 'overdose' && (
           <div className="space-y-3 text-xs animate-in fade-in-50 duration-200">
-            <h3 className="text-sm font-bold text-foreground">Передозування:</h3>
+            <h3 className="text-sm font-bold text-foreground">{t('headings.overdose')}</h3>
             <p className="leading-relaxed rounded-xl bg-accent/30 p-4 border border-border/50 whitespace-pre-line">
               {medicine.overdose ||
                 'Симптоми: нудота, блювання, біль у животі, запаморочення, сонливість. У тяжких випадках — пригнічення дихання, ниркова недостатність.\nЛікування: негайно звернутися до лікаря. Симптоматична терапія.'}
@@ -245,10 +247,10 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
           <div className="space-y-3 text-xs animate-in fade-in-50 duration-200">
             <div className="rounded-xl bg-accent/30 p-4 border border-border/50 space-y-2">
               <p>
-                <strong className="text-foreground">Умови зберігання:</strong> {medicine.storageTemp}
+                <strong className="text-foreground">{t('labels.storageTemp')}</strong> {medicine.storageTemp}
               </p>
               <p>
-                <strong className="text-foreground">Термін придатності:</strong>{' '}
+                <strong className="text-foreground">{t('labels.shelfLife')}</strong>{' '}
                 {medicine.shelfLife || '3 роки з дати виробництва.'}
               </p>
             </div>
@@ -259,13 +261,13 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
           <div className="space-y-3 text-xs animate-in fade-in-50 duration-200">
             <div className="rounded-xl bg-accent/30 p-4 border border-border/50 space-y-2">
               <p>
-                <strong className="text-foreground">Виробник:</strong> {medicine.manufacturer}
+                <strong className="text-foreground">{t('labels.manufacturer')}</strong> {medicine.manufacturer}
               </p>
               <p>
-                <strong className="text-foreground">Країна виробництва:</strong> {medicine.country}
+                <strong className="text-foreground">{t('labels.country')}</strong> {medicine.country}
               </p>
               <p>
-                <strong className="text-foreground">Реєстраційне посвідчення:</strong>{' '}
+                <strong className="text-foreground">{t('labels.registration')}</strong>{' '}
                 {medicine.registrationNumber}
               </p>
             </div>

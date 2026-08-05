@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Star, MessageSquare, ThumbsUp, CheckCircle, Plus, X } from 'lucide-react';
 import { MedicineReview } from '@/src/entities/medicine';
 
@@ -42,6 +43,7 @@ const INITIAL_REVIEWS: MedicineReview[] = [
 ];
 
 export function Reviews({ rating = 4.9, count = 128 }: ReviewsProps) {
+  const t = useTranslations('MedicineDetails.reviews');
   const [reviewsList, setReviewsList] = useState<MedicineReview[]>(INITIAL_REVIEWS);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newAuthor, setNewAuthor] = useState('');
@@ -81,11 +83,11 @@ export function Reviews({ rating = 4.9, count = 128 }: ReviewsProps) {
           <div className="flex items-center gap-2">
             <MessageSquare className="h-5 w-5 text-brand-green" />
             <h2 className="text-xl font-extrabold text-foreground tracking-tight">
-              Відгуки покупців ({count})
+              {t('title', { count })}
             </h2>
           </div>
           <p className="mt-1 text-xs text-text-muted">
-            Реальні відгуки пацієнтів, які купували цей препарат
+            {t('subtitle')}
           </p>
         </div>
 
@@ -94,7 +96,7 @@ export function Reviews({ rating = 4.9, count = 128 }: ReviewsProps) {
           className="inline-flex items-center gap-1.5 rounded-xl bg-brand-green px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-green/90 transition-all cursor-pointer shadow-xs"
         >
           <Plus className="h-4 w-4" />
-          Залишити відгук
+          {t('addBtn')}
         </button>
       </div>
 
@@ -106,7 +108,7 @@ export function Reviews({ rating = 4.9, count = 128 }: ReviewsProps) {
               <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
             ))}
           </div>
-          <span className="mt-1 text-xs text-text-muted">на основі {count} оцінок</span>
+          <span className="mt-1 text-xs text-text-muted">{t('basedOn', { count })}</span>
         </div>
 
         <div className="flex-1 space-y-1.5 text-xs">
@@ -145,7 +147,7 @@ export function Reviews({ rating = 4.9, count = 128 }: ReviewsProps) {
                 </div>
                 {rev.verifiedPurchase && (
                   <span className="inline-flex items-center gap-0.5 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-600 border border-emerald-500/20">
-                    <CheckCircle className="h-3 w-3" /> Перевірений покупець
+                    <CheckCircle className="h-3 w-3" /> {t('verifiedBuyer')}
                   </span>
                 )}
               </div>
@@ -172,7 +174,7 @@ export function Reviews({ rating = 4.9, count = 128 }: ReviewsProps) {
                 className="inline-flex items-center gap-1 text-[11px] text-text-muted hover:text-foreground transition-colors cursor-pointer"
               >
                 <ThumbsUp className="h-3.5 w-3.5 text-brand-green" />
-                <span>Корисно ({rev.likes || 0})</span>
+                <span>{t('helpful', { count: rev.likes || 0 })}</span>
               </button>
             </div>
           </div>
@@ -183,7 +185,7 @@ export function Reviews({ rating = 4.9, count = 128 }: ReviewsProps) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
           <div className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl">
             <div className="flex items-center justify-between border-b border-border pb-3">
-              <h3 className="text-base font-bold text-foreground">Залишити відгук</h3>
+              <h3 className="text-base font-bold text-foreground">{t('modal.title')}</h3>
               <button
                 onClick={() => setIsModalOpen(false)}
                 className="text-text-muted hover:text-foreground cursor-pointer"
@@ -195,20 +197,20 @@ export function Reviews({ rating = 4.9, count = 128 }: ReviewsProps) {
             <form onSubmit={handleAddReview} className="mt-4 space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-text-muted mb-1">
-                  Ваше ім’я
+                  {t('modal.nameLabel')}
                 </label>
                 <input
                   type="text"
                   required
                   value={newAuthor}
                   onChange={(e) => setNewAuthor(e.target.value)}
-                  placeholder="Олександр М."
+                  placeholder={t('modal.namePlaceholder')}
                   className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground focus:border-brand-green focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-text-muted mb-1">Оцінка</label>
+                <label className="block text-xs font-semibold text-text-muted mb-1">{t('modal.ratingLabel')}</label>
                 <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
@@ -231,14 +233,14 @@ export function Reviews({ rating = 4.9, count = 128 }: ReviewsProps) {
 
               <div>
                 <label className="block text-xs font-semibold text-text-muted mb-1">
-                  Коментар
+                  {t('modal.commentLabel')}
                 </label>
                 <textarea
                   required
                   rows={4}
                   value={newComment}
                   onChange={(e) => setNewComment(e.target.value)}
-                  placeholder="Опишіть ваш досвід використання..."
+                  placeholder={t('modal.commentPlaceholder')}
                   className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground focus:border-brand-green focus:outline-none"
                 />
               </div>
@@ -249,13 +251,13 @@ export function Reviews({ rating = 4.9, count = 128 }: ReviewsProps) {
                   onClick={() => setIsModalOpen(false)}
                   className="rounded-xl border border-border px-4 py-2 text-xs font-semibold text-foreground hover:bg-accent"
                 >
-                  Скасувати
+                  {t('modal.cancel')}
                 </button>
                 <button
                   type="submit"
                   className="rounded-xl bg-brand-green px-4 py-2 text-xs font-semibold text-white hover:bg-brand-green/90"
                 >
-                  Опублікувати
+                  {t('modal.submit')}
                 </button>
               </div>
             </form>

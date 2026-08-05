@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { Pill, Star, ArrowRight } from 'lucide-react';
 import { MedicineMiniItem } from '../model/details-types';
 
@@ -10,6 +11,8 @@ interface MedicineMiniCardProps {
 }
 
 export function MedicineMiniCard({ item }: MedicineMiniCardProps) {
+  const t = useTranslations('MedicineDetails.miniCard');
+
   return (
     <article className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-green/30 hover:shadow-lg hover:shadow-brand-green/5">
       <div>
@@ -74,7 +77,7 @@ export function MedicineMiniCard({ item }: MedicineMiniCardProps) {
           href={`/medicine/${item.id || 'detail'}`}
           className="inline-flex items-center gap-1 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:border-brand-green hover:bg-brand-green/10 hover:text-brand-green transition-all"
         >
-          <span>Деталі</span>
+          <span>{t('details')}</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>

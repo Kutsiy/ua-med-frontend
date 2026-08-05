@@ -320,5 +320,168 @@
         "tetyana": { "name": "Tetyana Tkachenko", "specialty": "Neurologist", "experience": "15 years experience", "clinic": "Medical Clinic \"Mediker\"", "time": "Today, 18:45" }
       }
     }
+  },
+  "MedicineDetails": {
+    "breadcrumbs": {
+      "home": "Home",
+      "catalog": "Catalog"
+    },
+    "prescription": {
+      "required": "Prescription required",
+      "overCounter": "Over the counter"
+    },
+    "activeSubstance": "Active substance:",
+    "manufacturer": "Manufacturer:",
+    "reviewsCount": "({count} reviews)",
+    "copied": "Copied!",
+    "share": "Share",
+    "favorite": "To favorites",
+    "gallery": {
+      "noImage": "No image available",
+      "zoom": "Zoom image",
+      "prev": "Previous image",
+      "next": "Next image",
+      "close": "Close"
+    },
+    "purchase": {
+      "priceFrom": "Price from",
+      "priceTo": "to {price} ₴",
+      "inStock": "In stock",
+      "dosageForm": "Form & packaging:",
+      "quantityLabel": "Order quantity:",
+      "reserveBtn": "Reserve at pharmacy",
+      "reservedBtn": "Reserved!",
+      "pharmaciesFound": "Found in {count} pharmacies in your city",
+      "freePickup": "Free pickup in 15 minutes",
+      "courierDelivery": "Courier delivery available from 60 ₴"
+    },
+    "disclaimer": {
+      "title": "Self-medication can be harmful to your health",
+      "text": "Information about the medicine is provided for informational purposes only. Before using the medication, be sure to consult a doctor and read the official instructions."
+    },
+    "priceComparison": {
+      "title": "Pharmacy availability and prices",
+      "subtitle": "Compare prices in {count} verified pharmacies in Odesa for \"{name}\"",
+      "searchPlaceholder": "Search pharmacy or street...",
+      "sortBy": "Sort by:",
+      "sortOptions": {
+        "price_asc": "Cheapest first",
+        "price_desc": "Most expensive first",
+        "distance_asc": "Nearest first",
+        "stock_desc": "Highest stock first",
+        "is_24h": "Open 24/7 first",
+        "name_asc": "Alphabetical (A-Z)"
+      },
+      "filter24h": "24/7 Only",
+      "reserve": "Reserve",
+      "reserved": "Reserved",
+      "inStockCount": "In stock ({count}+ pcs)",
+      "nothingFound": "No pharmacies found for your query."
+    },
+    "info": {
+      "title": "Medical Instructions",
+      "tabs": {
+        "indications": "Indications",
+        "dosage": "Dosage & Administration",
+        "contraindications": "Contraindications",
+        "description": "Description & Mechanism",
+        "activeSubstance": "Active Substance & ATC",
+        "warnings": "Precautions",
+        "pregnancy": "Pregnancy & Lactation",
+        "sideEffects": "Side Effects",
+        "interactions": "Drug Interactions",
+        "overdose": "Overdose",
+        "storage": "Storage & Expiration",
+        "manufacturer": "Manufacturer & Registration"
+      },
+      "headings": {
+        "indications": "Indications for use:",
+        "dosageRegimen": "Dosage regimen:",
+        "applicationMethod": "Method of administration:",
+        "contraindications": "Contraindications:",
+        "generalDescription": "General description:",
+        "mechanismOfAction": "Mechanism of action:",
+        "warnings": "Precautions and warnings:",
+        "sideEffects": "Possible side effects:",
+        "interactions": "Interaction with other medications:",
+        "overdose": "Overdose:",
+        "storage": "Storage and shelf life:",
+        "manufacturer": "Manufacturer information"
+      },
+      "labels": {
+        "activeSubstance": "Active substance:",
+        "atxCode": "ATC code:",
+        "pharmaGroup": "Pharmacotherapeutic group:",
+        "pregnancy": "Pregnancy:",
+        "breastfeeding": "Breastfeeding:",
+        "children": "Children:",
+        "elderly": "Elderly patients:",
+        "storageTemp": "Storage conditions:",
+        "shelfLife": "Shelf life:",
+        "manufacturer": "Manufacturer:",
+        "country": "Country of origin:",
+        "registration": "Registration certificate:"
+      },
+      "showMore": "Read more",
+      "showLess": "Collapse"
+    },
+    "characteristics": {
+      "title": "Characteristics",
+      "labels": {
+        "tradeName": "Trade name",
+        "manufacturer": "Manufacturer",
+        "country": "Country",
+        "atxCode": "ATC code",
+        "dosage": "Dosage",
+        "form": "Dosage form",
+        "package": "Packaging",
+        "prescription": "Prescription",
+        "barcode": "Barcode"
+      },
+      "prescriptionYes": "Yes (Prescription required)",
+      "prescriptionNo": "No (Over the counter)"
+    },
+    "sections": {
+      "analogues": {
+        "title": "Analogues",
+        "subtitle": "Drugs with similar action (other active substances)"
+      },
+      "substitutes": {
+        "title": "Substitutes",
+        "subtitle": "Same active substance ({substance}), other manufacturers"
+      },
+      "related": {
+        "title": "Frequently bought together",
+        "subtitle": "Related products and medical supplies"
+      },
+      "popular": {
+        "title": "Popular medicines",
+        "subtitle": "Most frequently viewed"
+      }
+    },
+    "reviews": {
+      "title": "Customer reviews ({count})",
+      "subtitle": "Real patient reviews who purchased this medicine",
+      "addBtn": "Leave a review",
+      "basedOn": "based on {count} ratings",
+      "verifiedBuyer": "Verified buyer",
+      "helpful": "Helpful ({count})",
+      "modal": {
+        "title": "Leave a review",
+        "nameLabel": "Your name",
+        "namePlaceholder": "Alexander M.",
+        "ratingLabel": "Rating",
+        "commentLabel": "Comment",
+        "commentPlaceholder": "Describe your experience...",
+        "cancel": "Cancel",
+        "submit": "Publish"
+      }
+    },
+    "faq": {
+      "title": "Frequently Asked Questions about the medicine"
+    },
+    "miniCard": {
+      "details": "Details"
+    }
   }
 }

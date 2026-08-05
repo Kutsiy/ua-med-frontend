@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Pill, ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface MedicineGalleryProps {
@@ -8,6 +9,7 @@ interface MedicineGalleryProps {
 }
 
 export function MedicineGallery({ images = [] }: MedicineGalleryProps) {
+  const t = useTranslations('MedicineDetails.gallery');
   const [activeIdx, setActiveIdx] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
 
@@ -40,13 +42,13 @@ export function MedicineGallery({ images = [] }: MedicineGalleryProps) {
         ) : (
           <div className="flex flex-col items-center justify-center text-text-muted">
             <Pill className="h-16 w-16 text-brand-green/40" />
-            <span className="mt-2 text-xs">Зображення відсутнє</span>
+            <span className="mt-2 text-xs">{t('noImage')}</span>
           </div>
         )}
 
         <button
           onClick={() => setIsZoomed(true)}
-          aria-label="Збільшити зображення"
+          aria-label={t('zoom')}
           className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-xl border border-border/60 bg-card/80 backdrop-blur-md text-foreground opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer hover:bg-card"
         >
           <ZoomIn className="h-4 w-4" />
@@ -56,14 +58,14 @@ export function MedicineGallery({ images = [] }: MedicineGalleryProps) {
           <>
             <button
               onClick={prevImage}
-              aria-label="Попереднє зображення"
+              aria-label={t('prev')}
               className="absolute left-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card/80 backdrop-blur-md text-foreground opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer hover:bg-card"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
             <button
               onClick={nextImage}
-              aria-label="Наступне зображення"
+              aria-label={t('next')}
               className="absolute right-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card/80 backdrop-blur-md text-foreground opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer hover:bg-card"
             >
               <ChevronRight className="h-4 w-4" />
@@ -94,7 +96,7 @@ export function MedicineGallery({ images = [] }: MedicineGalleryProps) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
           <button
             onClick={() => setIsZoomed(false)}
-            aria-label="Закрити"
+            aria-label={t('close')}
             className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
           >
             <X className="h-6 w-6" />

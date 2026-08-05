@@ -32,6 +32,7 @@ export function NearbyPharmacies() {
           title={t('title')}
           subtitle={t('subtitle')}
           linkLabel={t('allPharmacies')}
+          linkHref="/catalog"
         />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {pharmacies.map((p) => (

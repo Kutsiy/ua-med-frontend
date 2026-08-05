@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { useTranslations } from 'next-intl';
 import { Sliders } from 'lucide-react';
 import { MEDICINE, MedicineDetail } from '@/src/entities/medicine';
 
@@ -9,16 +10,18 @@ interface CharacteristicsProps {
 }
 
 export function Characteristics({ medicine = MEDICINE }: CharacteristicsProps) {
+  const t = useTranslations('MedicineDetails.characteristics');
+
   const items = [
-    { label: 'Торгова назва', value: medicine.tradeName || medicine.name },
-    { label: 'Виробник', value: medicine.manufacturer },
-    { label: 'Країна', value: medicine.country },
-    { label: 'Код АТХ', value: medicine.atxCode || 'M01AE01' },
-    { label: 'Дозування', value: medicine.dosage },
-    { label: 'Форма випуску', value: medicine.form },
-    { label: 'Упаковка', value: medicine.packageQuantity || '24 шт.' },
-    { label: 'За рецептом', value: medicine.prescriptionRequired ? 'Так (за рецептом)' : 'Ні (без рецепта)' },
-    { label: 'Штрихкод', value: medicine.barcode || '5054563 09874 5' },
+    { label: t('labels.tradeName'), value: medicine.tradeName || medicine.name },
+    { label: t('labels.manufacturer'), value: medicine.manufacturer },
+    { label: t('labels.country'), value: medicine.country },
+    { label: t('labels.atxCode'), value: medicine.atxCode || 'M01AE01' },
+    { label: t('labels.dosage'), value: medicine.dosage },
+    { label: t('labels.form'), value: medicine.form },
+    { label: t('labels.package'), value: medicine.packageQuantity || '24 шт.' },
+    { label: t('labels.prescription'), value: medicine.prescriptionRequired ? t('prescriptionYes') : t('prescriptionNo') },
+    { label: t('labels.barcode'), value: medicine.barcode || '5054563 09874 5' },
   ];
 
   return (
@@ -26,7 +29,7 @@ export function Characteristics({ medicine = MEDICINE }: CharacteristicsProps) {
       <div className="flex items-center gap-2 border-b border-border pb-4 mb-4">
         <Sliders className="h-5 w-5 text-brand-green" />
         <h2 className="text-xl font-extrabold text-foreground tracking-tight">
-          Характеристики
+          {t('title')}
         </h2>
       </div>
 

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState, useMemo } from 'react';
+import { useTranslations } from 'next-intl';
 import { Skeleton } from '@/src/shared/ui/skeleton/skeleton';
 import {
   MedicineHeader,
@@ -28,6 +29,7 @@ interface MedicineDetailsPageProps {
 }
 
 export function MedicineDetailsPage({ id }: MedicineDetailsPageProps) {
+  const t = useTranslations('MedicineDetails.sections');
   const [loading, setLoading] = useState(true);
 
   const medicine = useMemo(() => getMedicineDetailById(id), [id]);
@@ -80,8 +82,8 @@ export function MedicineDetailsPage({ id }: MedicineDetailsPageProps) {
         <Characteristics medicine={medicine} />
 
         <MedicineSection
-          title="Аналоги"
-          subtitle="Препарати з подібною дією (інші діючі речовини)"
+          title={t('analogues.title')}
+          subtitle={t('analogues.subtitle')}
         >
           {ANALOGUES.map((a) => (
             <MedicineMiniCard key={a.name} item={a} />
@@ -89,8 +91,8 @@ export function MedicineDetailsPage({ id }: MedicineDetailsPageProps) {
         </MedicineSection>
 
         <MedicineSection
-          title="Замінники"
-          subtitle={`Та сама діюча речовина (${medicine.activeSubstance.split(' ')[0] || 'Ібупрофен'}), інші виробники`}
+          title={t('substitutes.title')}
+          subtitle={t('substitutes.subtitle', { substance: medicine.activeSubstance.split(' ')[0] || 'Ібупрофен' })}
         >
           {SUBSTITUTES.map((a) => (
             <MedicineMiniCard key={a.name} item={a} />
@@ -98,8 +100,8 @@ export function MedicineDetailsPage({ id }: MedicineDetailsPageProps) {
         </MedicineSection>
 
         <MedicineSection
-          title="Часто купують разом"
-          subtitle="Супутні товари та медичні вироби"
+          title={t('related.title')}
+          subtitle={t('related.subtitle')}
         >
           {RELATED.map((a) => (
             <MedicineMiniCard key={a.name} item={a} />
@@ -111,8 +113,8 @@ export function MedicineDetailsPage({ id }: MedicineDetailsPageProps) {
         <MedicineFaq />
 
         <MedicineSection
-          title="Популярні ліки"
-          subtitle="Найчастіше переглядають"
+          title={t('popular.title')}
+          subtitle={t('popular.subtitle')}
         >
           {POPULAR.map((a) => (
             <MedicineMiniCard key={a.name} item={a} />

@@ -211,48 +211,49 @@ const MEDICINE_DETAILS_MAP: Record<string, Partial<MedicineDetail>> = {
 };
 
 export function getMedicineDetailById(id?: string): MedicineDetail {
-  if (!id) return MEDICINE;
+  let result: MedicineDetail = MEDICINE;
 
-  if (MEDICINE_DETAILS_MAP[id]) {
-    return { ...MEDICINE, ...MEDICINE_DETAILS_MAP[id] };
+  if (id && MEDICINE_DETAILS_MAP[id]) {
+    result = { ...MEDICINE, ...MEDICINE_DETAILS_MAP[id] };
+  } else if (id) {
+    const found = MEDICINES.find((m) => m.id === id);
+    if (found) {
+      result = {
+        ...MEDICINE,
+        id: found.id,
+        name: found.name,
+        form: found.form,
+        category: found.category,
+        manufacturer: found.manufacturer,
+        country: found.country,
+        dosage: found.dosage,
+        minPrice: found.price,
+        maxPrice: Math.round(found.price * 1.25),
+        rating: found.rating,
+        reviewsCount: found.reviews,
+        pharmaciesCount: found.pharmaciesCount,
+        activeSubstance: found.name,
+        description: `${found.name} (${found.form}) — якісний медичний препарат виробника ${found.manufacturer} (${found.country}). Ефективний засіб у категорії "${found.category}".`,
+        indications: [
+          `Лікування та профілактика захворювань у категорії ${found.category}`,
+          'Призначається за рекомендацією спеціаліста',
+        ],
+        pharmacyPrices: [
+          {
+            id: `p-${found.id}`,
+            name: found.pharmacyName || 'Подорожник',
+            address: 'просп. Шевченка, 10, Одеса',
+            distance: `${found.distance} км`,
+            price: found.price,
+            inStock: found.inStock,
+            stockCount: 10,
+            workingHours: '08:00 - 21:00',
+          },
+        ],
+      };
+    }
   }
 
-  const found = MEDICINES.find((m) => m.id === id);
-  if (found) {
-    return {
-      ...MEDICINE,
-      id: found.id,
-      name: found.name,
-      form: found.form,
-      category: found.category,
-      manufacturer: found.manufacturer,
-      country: found.country,
-      dosage: found.dosage,
-      minPrice: found.price,
-      maxPrice: Math.round(found.price * 1.25),
-      rating: found.rating,
-      reviewsCount: found.reviews,
-      pharmaciesCount: found.pharmaciesCount,
-      activeSubstance: found.name,
-      description: `${found.name} (${found.form}) — якісний медичний препарат виробника ${found.manufacturer} (${found.country}). Ефективний засіб у категорії "${found.category}".`,
-      indications: [
-        `Лікування та профілактика захворювань у категорії ${found.category}`,
-        'Призначається за рекомендацією спеціаліста',
-      ],
-      pharmacyPrices: [
-        {
-          id: `p-${found.id}`,
-          name: found.pharmacyName || 'Подорожник',
-          address: 'просп. Шевченка, 10, Одеса',
-          distance: `${found.distance} км`,
-          price: found.price,
-          inStock: found.inStock,
-          stockCount: 10,
-          workingHours: '08:00 - 21:00',
-        },
-      ],
-    };
-  }
-
-  return MEDICINE;
+  const actualPharmaciesCount = result.pharmacyPrices?.length || result.pharmaciesCount || 0;
+  return { ...result, pharmaciesCount: actualPharmaciesCount };
 }
