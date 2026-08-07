@@ -18,3 +18,10 @@ export { MedicineFaq } from './medicine-faq';
 export { MedicalDisclaimer } from './medical-disclaimer';
 export { MedicineSection } from './medicine-section';
 export { PharmacyResultCard } from './pharmacy-result-card/pharmacy-result-card';
+
+export { PharmacyHeader } from './pharmacy-header/pharmacy-header';
+export { PharmacyInfoCard } from './pharmacy-info-card/pharmacy-info-card';
+export { PharmacyMapCard } from './pharmacy-map-card/pharmacy-map-card';
+export { PharmacyAssortment } from './pharmacy-assortment/pharmacy-assortment';
+export { PharmacyContactsSidebar } from './pharmacy-contacts-sidebar/pharmacy-contacts-sidebar';
+export { PharmacyScheduleSidebar } from './pharmacy-schedule-sidebar/pharmacy-schedule-sidebar';
