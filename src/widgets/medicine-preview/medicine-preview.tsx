@@ -14,6 +14,7 @@ export function MedicinePreview() {
         title={t('title')}
         subtitle={t('subtitle')}
         linkLabel={t('allMedicines')}
+        linkHref="/catalog"
       />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {MEDICINES.slice(0, 4).map((item) => (

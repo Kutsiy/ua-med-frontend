@@ -1,6 +1,7 @@
 import { Pill, MapPin, Star, Package, ArrowRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import Link from 'next/link';
 import { MedicineItem } from '@/src/entities/medicine';
 
 interface MedicineResultCardProps {
@@ -61,10 +62,13 @@ export default function MedicineResultCard({ item }: MedicineResultCardProps) {
           </span>
         </div>
 
-        <button className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 text-xs font-semibold text-[var(--foreground)] shadow-xs hover:bg-brand-green/10 hover:border-brand-green/30 transition-colors cursor-pointer">
+        <Link
+          href={`/medicine/${item.id}`}
+          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 text-xs font-semibold text-[var(--foreground)] shadow-xs hover:bg-brand-green/10 hover:border-brand-green/30 transition-colors cursor-pointer"
+        >
           <span>{t('details') || 'Деталі'}</span>
           <ArrowRight className="size-3.5" />
-        </button>
+        </Link>
       </div>
     </article>
   );

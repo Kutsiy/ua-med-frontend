@@ -37,6 +37,7 @@ export function DoctorsToday() {
         title={t('title')}
         subtitle={t('subtitle')}
         linkLabel={t('allDoctors')}
+        linkHref="/catalog"
       />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {doctors.map((d) => (
