@@ -17,3 +17,4 @@ export { Reviews } from './reviews';
 export { MedicineFaq } from './medicine-faq';
 export { MedicalDisclaimer } from './medical-disclaimer';
 export { MedicineSection } from './medicine-section';
+export { PharmacyResultCard } from './pharmacy-result-card/pharmacy-result-card';

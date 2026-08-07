@@ -23,14 +23,21 @@ export default function FilterChips({ config, state, update, onClear }: FilterCh
 
   if (config.filters) {
     config.filters.forEach((f: any) => {
-      if (f.type === 'select' || f.type === 'searchable-select') {
-        const val = state[f.id];
+      const filterKey = f.key || f.id;
+      if (
+        f.type === 'select' ||
+        f.type === 'searchable-select' ||
+        f.type === 'radio' ||
+        f.type === 'pills' ||
+        ['chain', 'service', 'city', 'district', 'distance', 'rating', 'reviews'].includes(filterKey)
+      ) {
+        const val = state[filterKey];
         if (val && val !== 'all') {
           const option = f.options?.find((o: any) => o.value === val);
           chips.push({
-            key: f.id,
+            key: filterKey,
             label: `${f.label}: ${option ? option.label : val}`,
-            onRemove: () => update(f.id, 'all'),
+            onRemove: () => update(filterKey, 'all'),
           });
         }
       } else if (f.type === 'range' || f.type === 'slider-range') {
@@ -43,7 +50,7 @@ export default function FilterChips({ config, state, update, onClear }: FilterCh
           else if (max) label += `${t('toText')} ${max}`;
 
           chips.push({
-            key: f.id,
+            key: filterKey,
             label,
             onRemove: () => {
               update(f.minKey, '');
@@ -51,11 +58,11 @@ export default function FilterChips({ config, state, update, onClear }: FilterCh
             },
           });
         }
-      } else if (f.type === 'boolean' && state[f.key] === true) {
+      } else if (f.type === 'boolean' && state[filterKey] === true) {
         chips.push({
-          key: f.key,
+          key: filterKey,
           label: f.label,
-          onRemove: () => update(f.key, false),
+          onRemove: () => update(filterKey, false),
         });
       }
     });
@@ -69,12 +76,12 @@ export default function FilterChips({ config, state, update, onClear }: FilterCh
       {chips.map((chip) => (
         <span
           key={chip.key}
-          className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-foreground"
+          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-foreground shadow-2xs"
         >
           {chip.label}
           <button
             onClick={chip.onRemove}
-            className="rounded-full p-0.5 hover:bg-accent text-text-muted hover:text-foreground cursor-pointer"
+            className="rounded-full p-0.5 hover:bg-accent text-text-muted hover:text-foreground cursor-pointer transition-colors"
           >
             <X className="size-3" />
           </button>
@@ -83,7 +90,7 @@ export default function FilterChips({ config, state, update, onClear }: FilterCh
       <button
         type="button"
         onClick={onClear}
-        className="inline-flex items-center gap-1.5 rounded-full border border-primary-vivid/35 bg-primary-vivid/15 px-3 py-1 text-xs font-semibold text-primary-vivid hover:bg-primary-vivid/25 hover:border-primary-vivid/50 transition-all cursor-pointer shadow-xs"
+        className="inline-flex items-center gap-1.5 rounded-full border border-brand-green/35 bg-brand-green/15 px-3 py-1 text-xs font-semibold text-brand-green hover:bg-brand-green/25 hover:border-brand-green/50 transition-all cursor-pointer shadow-xs"
       >
         <RotateCcw className="size-3" />
         {t('resetAll')}

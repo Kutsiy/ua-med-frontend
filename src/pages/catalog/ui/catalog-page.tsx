@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState, useEffect } from 'react';
-import { Search, SlidersHorizontal, X, Inbox, Pill, Stethoscope, RotateCcw } from 'lucide-react';
+import { Search, SlidersHorizontal, X, Inbox, Pill, Stethoscope, Store, RotateCcw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { Skeleton } from '@/src/shared/ui/skeleton/skeleton';
@@ -12,21 +12,24 @@ import FilterChips from '@/src/widgets/filter-chips/filter-chips';
 import SortSelect from '@/src/widgets/sort-select/sort-select';
 import FilterDrawer from '@/src/widgets/filter-drawer/filter-drawer';
 import DoctorResultCard from '@/src/widgets/doctor-result-card/doctor-result-card';
+import PharmacyResultCard from '@/src/widgets/pharmacy-result-card/pharmacy-result-card';
+import MedicineResultCard from '@/src/widgets/medicine-result-card/medicine-result-card';
 
 import { Button } from '@/src/shared';
 import { DOCTOR_CONFIG, getDoctorConfig } from '@/src/feature/doctor-search/model/config';
 import { getDoctors } from '@/src/feature/doctor-search/model/get-doctors';
-import { applyFilters, countActive } from '@/src/shared/libs/filters';
-import MedicineResultCard from '@/src/widgets/medicine-result-card/medicine-result-card';
+import { PHARMACY_CONFIG, getPharmacyConfig } from '@/src/feature/pharmacy-search/model/config';
+import { getPharmacies } from '@/src/feature/pharmacy-search/model/get-pharmacies';
 import { getMedicineConfig, getMedicines, MEDICINE_CONFIG } from '@/src/entities/medicine';
+import { applyFilters, countActive } from '@/src/shared/libs/filters';
 import { buildDefaults, buildSchema, useFilterState } from '@/src/shared/libs/url-filters';
 
 const DEFAULTS = {
   tab: 'medicines',
   ...buildDefaults(MEDICINE_CONFIG),
   ...buildDefaults(DOCTOR_CONFIG),
+  ...buildDefaults(PHARMACY_CONFIG),
 };
-const SCHEMA = { tab: 'string', ...buildSchema(MEDICINE_CONFIG), ...buildSchema(DOCTOR_CONFIG) };
 
 export function CatalogPage() {
   const t = useTranslations('Catalog');
@@ -36,22 +39,27 @@ export function CatalogPage() {
 
   const medicineConfig = useMemo(() => getMedicineConfig(t), [t]);
   const doctorConfig = useMemo(() => getDoctorConfig(t), [t]);
+  const pharmacyConfig = useMemo(() => getPharmacyConfig(t), [t]);
+
   const medicineData = useMemo(() => getMedicines(t), [t]);
   const doctorData = useMemo(() => getDoctors(t), [t]);
+  const pharmacyData = useMemo(() => getPharmacies(t), [t]);
 
-  const tab = state.tab === 'doctors' ? 'doctors' : 'medicines';
-  const config = tab === 'doctors' ? doctorConfig : medicineConfig;
-  const data = tab === 'doctors' ? doctorData : medicineData;
+  const tab = state.tab === 'doctors' ? 'doctors' : state.tab === 'pharmacies' ? 'pharmacies' : 'medicines';
+  const config = tab === 'doctors' ? doctorConfig : tab === 'pharmacies' ? pharmacyConfig : medicineConfig;
+  const data = tab === 'doctors' ? doctorData : tab === 'pharmacies' ? pharmacyData : medicineData;
 
   const TABS = useMemo(
     () => [
       { value: 'medicines', label: t('tabs.medicines'), icon: Pill },
       { value: 'doctors', label: t('tabs.doctors'), icon: Stethoscope },
+      { value: 'pharmacies', label: t('tabs.pharmacies'), icon: Store },
     ],
     [t],
   );
 
   useEffect(() => {
+    setLoading(true);
     const timer = setTimeout(() => setLoading(false), 350);
     return () => clearTimeout(timer);
   }, [tab]);
@@ -80,7 +88,12 @@ export function CatalogPage() {
               <button
                 key={tItem.value}
                 onClick={() => {
-                  const cfg = tItem.value === 'doctors' ? doctorConfig : medicineConfig;
+                  const cfg =
+                    tItem.value === 'doctors'
+                      ? doctorConfig
+                      : tItem.value === 'pharmacies'
+                        ? pharmacyConfig
+                        : medicineConfig;
                   update('tab', tItem.value);
                   update('sort', cfg.sorts[0].value);
                 }}
@@ -192,6 +205,8 @@ export function CatalogPage() {
                 {results.map((item) =>
                   tab === 'doctors' ? (
                     <DoctorResultCard key={item.id} item={item} />
+                  ) : tab === 'pharmacies' ? (
+                    <PharmacyResultCard key={item.id} item={item} />
                   ) : (
                     <MedicineResultCard key={item.id} item={item} />
                   ),
@@ -214,3 +229,5 @@ export function CatalogPage() {
     </div>
   );
 }
+
+export default CatalogPage;

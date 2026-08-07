@@ -190,7 +190,8 @@
     },
     "tabs": {
       "medicines": "Medicines",
-      "doctors": "Doctors"
+      "doctors": "Doctors",
+      "pharmacies": "Pharmacies"
     },
     "filters": "Filters",
     "activeFilters": "Active filters:",
@@ -202,7 +203,7 @@
     "clearSearch": "Clear search",
     "found": "Found:",
     "nothingFoundTitle": "Nothing found",
-    "nothingFoundSubtitle": "Try changing your query or reset some filters to expand results.",
+    "nothingFoundSubtitle": "Try changing your search query or reset some filters to expand results.",
     "showResults": "Show ({count})",
     "searchFilterPlaceholder": "Search...",
     "priceFrom": "Price from",
@@ -212,15 +213,16 @@
     "pharmaciesCount": "{count} pharmacies",
     "outOfStock": "Out of stock",
     "findInPharmacies": "Find in pharmacies",
-    "book": "Book now",
+    "book": "Book",
     "experienceYears": "{years} years experience",
     "reviewsCount": "({count} reviews)",
     "searchQueryLabel": "Search: \"{query}\"",
     "fromText": "from",
-    "toText": "up to",
+    "toText": "to",
     "search": {
       "medicines": "Medicine name or active substance...",
-      "doctors": "Doctor name, specialty or clinic..."
+      "doctors": "Search doctor, specialty or clinic...",
+      "pharmacies": "Pharmacy name, chain or district..."
     },
     "sorts": {
       "relevance": "By relevance",
