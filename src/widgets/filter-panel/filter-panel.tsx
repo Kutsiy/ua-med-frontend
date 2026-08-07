@@ -9,26 +9,17 @@ interface FilterPanelProps {
   update: (key: string, value: any) => void;
 }
 
-const INITIAL_VISIBLE_COUNT = 5;
+const INITIAL_VISIBLE_COUNT = 6;
 
 export default function FilterPanel({ config, state, update }: FilterPanelProps) {
   const t = useTranslations('Catalog');
 
-  const [openSections, setOpenSections] = useState<Record<string, boolean>>({
-    categoryKey: true,
-    availability: true,
-    price: true,
-    manufacturer: false,
-    country: false,
-    formKey: false,
-    dosage: false,
-  });
-
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
   const [searchQueries, setSearchQueries] = useState<Record<string, string>>({});
   const [expandedLists, setExpandedLists] = useState<Record<string, boolean>>({});
 
-  const toggleSection = (id: string) => {
-    setOpenSections((prev) => ({ ...prev, [id]: !(prev[id] ?? false) }));
+  const toggleSection = (id: string, defaultOpen: boolean) => {
+    setOpenSections((prev) => ({ ...prev, [id]: !(prev[id] ?? defaultOpen) }));
   };
 
   const handleSearchChange = (id: string, query: string) => {
@@ -43,15 +34,17 @@ export default function FilterPanel({ config, state, update }: FilterPanelProps)
 
   return (
     <div className="divide-y divide-border/50">
-      {config.filters.map((f: any) => {
-        const isOpen = openSections[f.id] ?? false;
-        const searchQuery = searchQueries[f.id] || '';
-        const isListExpanded = expandedLists[f.id] || false;
+      {config.filters.map((f: any, idx: number) => {
+        const filterKey = f.key || f.id;
+        const defaultOpen = idx < 2;
+        const isOpen = openSections[filterKey] ?? defaultOpen;
+        const searchQuery = searchQueries[filterKey] || '';
+        const isListExpanded = expandedLists[filterKey] || false;
 
         const isSelectActive =
-          (f.type === 'select' || f.type === 'searchable-select') &&
-          state[f.id] &&
-          state[f.id] !== 'all';
+          (f.type === 'select' || f.type === 'searchable-select' || f.type === 'radio' || f.type === 'pills') &&
+          state[filterKey] &&
+          state[filterKey] !== 'all';
         const isRangeActive =
           (f.type === 'slider-range' || f.type === 'range') && (state[f.minKey] || state[f.maxKey]);
         const hasActiveFilter = isSelectActive || isRangeActive;
@@ -61,68 +54,94 @@ export default function FilterPanel({ config, state, update }: FilterPanelProps)
             searchQuery ? opt.label.toLowerCase().includes(searchQuery.toLowerCase()) : true,
           ) || [];
 
+        const isPillsType =
+          f.type === 'pills' || ['distance', 'rating', 'reviews'].includes(filterKey);
+        const isSearchable =
+          f.type === 'searchable-select' ||
+          (filteredOptions.length > 6 && ['chain', 'district'].includes(filterKey));
+
         const hasMoreOptions = filteredOptions.length > INITIAL_VISIBLE_COUNT;
         const visibleOptions =
-          isListExpanded || searchQuery
+          isListExpanded || searchQuery || isPillsType
             ? filteredOptions
             : filteredOptions.slice(0, INITIAL_VISIBLE_COUNT);
 
         return (
-          <div key={f.id} className="py-3 first:pt-0 last:pb-0">
+          <div key={filterKey} className="py-3 first:pt-0 last:pb-0">
             <button
               type="button"
-              onClick={() => toggleSection(f.id)}
+              onClick={() => toggleSection(filterKey, defaultOpen)}
               className="flex w-full items-center justify-between py-1 text-left group cursor-pointer"
             >
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-foreground/80 group-hover:text-primary-vivid transition-colors">
+                <span className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">
                   {f.label}
                 </span>
                 {hasActiveFilter && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-primary-vivid/15 px-1.5 py-0.5 text-[10px] font-semibold text-primary-vivid">
-                    <span className="size-1.5 rounded-full bg-primary-vivid" />
+                  <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
+                    <span className="size-1.5 rounded-full bg-primary" />
                   </span>
                 )}
               </div>
               <ChevronDown
-                className={`size-4 text-text-muted transition-transform duration-200 ${isOpen ? 'rotate-180 text-primary-vivid' : ''}`}
+                className={`size-4 text-text-muted transition-transform duration-200 ${isOpen ? 'rotate-180 text-primary' : ''}`}
               />
             </button>
 
             {isOpen && (
-              <div className="mt-2.5 space-y-2.5">
-                {f.type === 'searchable-select' && (
-                  <div className="relative">
-                    <SearchIcon className="absolute left-2.5 top-1/2 size-3 -translate-y-1/2 text-text-muted pointer-events-none" />
+              <div className="mt-2.5 space-y-2">
+                {isSearchable && (
+                  <div className="relative mb-2">
+                    <SearchIcon className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-text-muted pointer-events-none" />
                     <input
                       type="text"
-                      placeholder={t('searchFilterPlaceholder')}
+                      placeholder="Пошук..."
                       value={searchQuery}
-                      onChange={(e) => handleSearchChange(f.id, e.target.value)}
-                      className="h-7 w-full rounded-md border border-border bg-card/60 pl-7 pr-2 text-xs text-foreground placeholder:text-text-muted/60 outline-none focus:border-primary-vivid transition-colors"
+                      onChange={(e) => handleSearchChange(filterKey, e.target.value)}
+                      className="h-8 w-full rounded-lg border border-border bg-card/60 pl-8 pr-2.5 text-xs text-foreground placeholder:text-text-muted outline-none focus:border-primary transition-colors"
                     />
                   </div>
                 )}
 
-                {(f.type === 'select' || f.type === 'searchable-select') && (
-                  <div className="space-y-0.5">
-                    {visibleOptions.map((opt: any) => {
-                      const active = (state[f.id] || 'all') === opt.value;
+                {isPillsType ? (
+                  <div className="grid grid-cols-2 gap-1.5 pt-1">
+                    {filteredOptions.map((opt: any) => {
+                      const active = (state[filterKey] || 'all') === opt.value;
                       return (
                         <button
                           key={opt.value}
                           type="button"
-                          onClick={() => update(f.id, opt.value)}
-                          className={`flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left text-xs transition-colors cursor-pointer ${
+                          onClick={() => update(filterKey, opt.value)}
+                          className={`rounded-xl border px-3 py-2 text-center text-xs font-semibold transition-all cursor-pointer ${
                             active
-                              ? 'font-semibold text-primary-vivid bg-primary-vivid/15'
+                              ? 'border-primary bg-primary/10 text-primary shadow-2xs'
+                              : 'border-border bg-card text-foreground hover:bg-accent/60'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="space-y-0.5">
+                    {visibleOptions.map((opt: any) => {
+                      const active = (state[filterKey] || 'all') === opt.value;
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() => update(filterKey, opt.value)}
+                          className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs transition-colors cursor-pointer ${
+                            active
+                              ? 'font-bold text-primary bg-primary/10'
                               : 'text-foreground hover:bg-accent/60'
                           }`}
                         >
                           {active ? (
-                            <CheckCircle2 className="size-3.5 shrink-0 text-primary-vivid" />
+                            <CheckCircle2 className="size-4 shrink-0 text-primary" />
                           ) : (
-                            <Circle className="size-3.5 shrink-0 text-text-muted/60" />
+                            <Circle className="size-4 shrink-0 text-text-muted/60" />
                           )}
                           <span className="truncate">{opt.label}</span>
                         </button>
@@ -132,20 +151,18 @@ export default function FilterPanel({ config, state, update }: FilterPanelProps)
                     {hasMoreOptions && !searchQuery && (
                       <button
                         type="button"
-                        onClick={() => toggleExpandList(f.id)}
-                        className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 text-[11px] font-semibold text-primary-vivid hover:underline cursor-pointer"
+                        onClick={() => toggleExpandList(filterKey)}
+                        className="inline-flex items-center gap-1 mt-1 px-2 py-1 text-[11px] font-semibold text-primary hover:underline cursor-pointer"
                       >
                         {isListExpanded ? (
                           <>
                             <ChevronUp className="size-3" />
-                            {t('showLess')}
+                            Згорнути
                           </>
                         ) : (
                           <>
                             <ChevronDown className="size-3" />
-                            {t('showMore', {
-                              count: filteredOptions.length - INITIAL_VISIBLE_COUNT,
-                            })}
+                            Показати ще (+{filteredOptions.length - INITIAL_VISIBLE_COUNT})
                           </>
                         )}
                       </button>
@@ -168,7 +185,7 @@ export default function FilterPanel({ config, state, update }: FilterPanelProps)
                         max={f.max || 1000}
                         value={state[f.maxKey] || f.max || 1000}
                         onChange={(e) => update(f.maxKey, e.target.value)}
-                        className="w-full h-1.5 bg-accent rounded-lg appearance-none cursor-pointer accent-primary-vivid"
+                        className="w-full h-1.5 bg-accent rounded-lg appearance-none cursor-pointer accent-primary"
                       />
                     </div>
                   </div>

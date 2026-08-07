@@ -190,7 +190,8 @@
     },
     "tabs": {
       "medicines": "Ліки",
-      "doctors": "Лікарі"
+      "doctors": "Лікарі",
+      "pharmacies": "Аптеки"
     },
     "filters": "Фільтри",
     "activeFilters": "Активні фільтри:",
@@ -220,7 +221,8 @@
     "toText": "до",
     "search": {
       "medicines": "Назва ліків або діюча речовина...",
-      "doctors": "Пошук лікаря, спеціальності або клініки..."
+      "doctors": "Пошук лікаря, спеціальності або клініки...",
+      "pharmacies": "Назва аптеки, мережа або район..."
     },
     "sorts": {
       "relevance": "За релевантністю",
@@ -244,7 +246,23 @@
       "form": "Форма випуску",
       "dosage": "Дозування",
       "specialty": "Спеціальність",
-      "availableToday": "Доступні сьогодні"
+      "availableToday": "Доступні сьогодні",
+      "chain": "Мережа аптек",
+      "service": "Послуги",
+      "city": "Місто",
+      "district": "Район",
+      "distance": "Відстань",
+      "rating": "Рейтинг",
+      "reviews": "Кількість відгуків"
+    },
+    "pharmacyCard": {
+      "district": "{district} район",
+      "open": "Відкрито",
+      "closed": "Зачинено",
+      "delivery": "Доставка",
+      "booking": "Бронь",
+      "itemsCount": "ТОВАРІВ",
+      "view": "Переглянути"
     },
     "options": {
       "category": {

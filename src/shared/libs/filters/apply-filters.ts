@@ -6,6 +6,9 @@ export function applyFilters(data: any[], config: any, state: Record<string, any
     const q = state.q.trim().toLowerCase();
     result = result.filter((item) => {
       const nameMatch = item.name?.toLowerCase().includes(q);
+      const chainMatch = item.chain?.toLowerCase().includes(q);
+      const districtMatch = item.district?.toLowerCase().includes(q);
+      const addressMatch = item.address?.toLowerCase().includes(q);
       const formMatch = item.form?.toLowerCase().includes(q);
       const specialtyMatch = item.specialty?.toLowerCase().includes(q);
       const clinicMatch = item.clinic?.toLowerCase().includes(q);
@@ -13,6 +16,9 @@ export function applyFilters(data: any[], config: any, state: Record<string, any
       const manufacturerMatch = item.manufacturer?.toLowerCase().includes(q);
       return (
         nameMatch ||
+        chainMatch ||
+        districtMatch ||
+        addressMatch ||
         formMatch ||
         specialtyMatch ||
         clinicMatch ||
@@ -24,14 +30,43 @@ export function applyFilters(data: any[], config: any, state: Record<string, any
 
   if (config.filters) {
     config.filters.forEach((f: any) => {
-      const val = state[f.id];
+      const val = state[f.key || f.id];
+      if (!val || val === 'all') return;
 
-      if ((f.type === 'select' || f.type === 'searchable-select') && val && val !== 'all') {
+      if (f.key === 'chain') {
+        result = result.filter((item) => item.chain === val);
+      } else if (f.key === 'city') {
+        result = result.filter((item) => item.city === val);
+      } else if (f.key === 'district') {
+        result = result.filter((item) => item.district === val);
+      } else if (f.key === 'service') {
+        if (val === 'openNow') result = result.filter((item) => item.isOpen === true);
+        if (val === 'is24h') result = result.filter((item) => item.is24h === true);
+        if (val === 'delivery') result = result.filter((item) => item.hasDelivery === true);
+        if (val === 'pickup') result = result.filter((item) => item.hasPickup === true);
+        if (val === 'booking') result = result.filter((item) => item.hasBooking === true);
+      } else if (f.key === 'distance') {
+        const maxKm = parseFloat(val.replace('km', ''));
+        if (!isNaN(maxKm)) {
+          result = result.filter((item) => (item.distanceKm || 0) <= maxKm);
+        }
+      } else if (f.key === 'rating') {
+        const minRating = parseFloat(val);
+        if (!isNaN(minRating)) {
+          result = result.filter((item) => (item.rating || 0) >= minRating);
+        }
+      } else if (f.key === 'reviews') {
+        const minReviews = parseInt(val, 10);
+        if (!isNaN(minReviews)) {
+          result = result.filter((item) => (item.reviews || 0) >= minReviews);
+        }
+      } else if ((f.type === 'select' || f.type === 'searchable-select' || f.type === 'radio') && val && val !== 'all') {
         result = result.filter((item) => {
-          if (Array.isArray(item[f.id])) {
-            return item[f.id].includes(val);
+          const target = item[f.key || f.id];
+          if (Array.isArray(target)) {
+            return target.includes(val);
           }
-          return item[f.id] === val;
+          return target === val;
         });
       } else if (f.type === 'slider-range' || f.type === 'range') {
         const minVal = parseFloat(state[f.minKey]);
@@ -58,10 +93,11 @@ export function applyFilters(data: any[], config: any, state: Record<string, any
         case 'rating':
           return b.rating - a.rating;
         case 'nearest':
-          return (a.distance || 0) - (b.distance || 0);
+          return (a.distanceKm || 0) - (b.distanceKm || 0);
         case 'alphabet':
           return a.name.localeCompare(b.name, 'uk');
         case 'popular':
+        case 'reviews':
           return (b.reviews || 0) - (a.reviews || 0);
         case 'relevance':
         default:
