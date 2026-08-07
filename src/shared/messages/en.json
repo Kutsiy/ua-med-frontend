@@ -501,5 +501,37 @@
     "miniCard": {
       "details": "Details"
     }
+  },
+  "PharmacyDetails": {
+    "crumbs": {
+      "pharmacies": "Pharmacies"
+    },
+    "info": {
+      "openNow": "Open now",
+      "closed": "Closed",
+      "today": "Today: {hours}",
+      "reviewsCount": "{count} reviews"
+    },
+    "map": {
+      "title": "Location on map",
+      "getDirections": "Get directions"
+    },
+    "assortment": {
+      "title": "Available medicines",
+      "foundCount": "{count} items found",
+      "searchPlaceholder": "Search medicines in this pharmacy...",
+      "details": "Details",
+      "inStock": "In stock",
+      "nothingFound": "No medicines found matching your search"
+    },
+    "contacts": {
+      "title": "Contacts",
+      "reserveButton": "Reserve medicines"
+    },
+    "schedule": {
+      "title": "Working hours",
+      "more": "More details",
+      "weekdaysHours": "Mon–Fri: 08:00–22:00"
+    }
   }
 }

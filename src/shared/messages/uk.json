@@ -501,5 +501,37 @@
     "miniCard": {
       "details": "Деталі"
     }
+  },
+  "PharmacyDetails": {
+    "crumbs": {
+      "pharmacies": "Аптеки"
+    },
+    "info": {
+      "openNow": "Відкрито зараз",
+      "closed": "Зачинено",
+      "today": "Сьогодні: {hours}",
+      "reviewsCount": "{count} відгуків"
+    },
+    "map": {
+      "title": "Розташування на карті",
+      "getDirections": "Прокласти маршрут"
+    },
+    "assortment": {
+      "title": "Асортимент ліків",
+      "foundCount": "Знайдено {count} товарів",
+      "searchPlaceholder": "Пошук ліків в цій аптеці...",
+      "details": "Деталі",
+      "inStock": "В наявності",
+      "nothingFound": "Товарів за вашим запитом не знайдено"
+    },
+    "contacts": {
+      "title": "Контакти",
+      "reserveButton": "Забронювати ліки"
+    },
+    "schedule": {
+      "title": "Графік роботи",
+      "more": "Детальніше",
+      "weekdaysHours": "Пн–Пт: 08:00–22:00"
+    }
   }
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo } from 'react';
+import { useTranslations } from 'next-intl';
 import { getPharmacyDetailById } from '@/src/entities/pharmacy';
 import {
   PharmacyHeader,
@@ -16,10 +17,11 @@ interface PharmacyDetailsPageProps {
 }
 
 export function PharmacyDetailsPage({ id }: PharmacyDetailsPageProps) {
+  const tCrumbs = useTranslations('PharmacyDetails.crumbs');
   const pharmacy = useMemo(() => getPharmacyDetailById(id), [id]);
 
   const crumbs = [
-    { label: 'Аптеки', href: '/catalog?tab=pharmacies' },
+    { label: tCrumbs('pharmacies'), href: '/catalog?tab=pharmacies' },
     { label: pharmacy.chain.replace(/^Мережа аптек «?|»?$/g, '') || 'Подорожник' },
   ];
 
