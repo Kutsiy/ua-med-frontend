@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { useTranslations } from 'next-intl';
 import { MapPin, Navigation, Clock, Star, ArrowRight, ShoppingBag, Truck } from 'lucide-react';
 import { PharmacyItem } from '@/src/feature/pharmacy-search/model/get-pharmacies';
 import Link from 'next/link';
@@ -10,6 +11,8 @@ interface PharmacyResultCardProps {
 }
 
 export function PharmacyResultCard({ item }: PharmacyResultCardProps) {
+  const t = useTranslations('Catalog');
+
   return (
     <article className="group flex flex-col justify-between rounded-xl border border-border bg-card p-4 shadow-xs transition-all hover:shadow-md hover:border-brand-green/30">
       <div>
@@ -32,7 +35,7 @@ export function PharmacyResultCard({ item }: PharmacyResultCardProps) {
           <div className="flex items-center gap-1 text-xs">
             <Star className="size-3.5 fill-amber-400 text-amber-400" />
             <span className="font-bold text-foreground">{item.rating}</span>
-            <span className="text-text-muted">({item.reviews})</span>
+            <span className="text-text-muted">{t('reviewsCount', { count: item.reviews })}</span>
           </div>
         </div>
 
@@ -58,26 +61,26 @@ export function PharmacyResultCard({ item }: PharmacyResultCardProps) {
           {item.isOpen ? (
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-semibold text-emerald-600 border border-emerald-500/20">
               <span className="size-1.5 rounded-full bg-emerald-500" />
-              Відкрито
+              {t('pharmacyCard.open')}
             </span>
           ) : (
             <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 font-medium text-text-muted border border-border">
               <span className="size-1.5 rounded-full bg-text-muted" />
-              Зачинено
+              {t('pharmacyCard.closed')}
             </span>
           )}
 
           {item.hasDelivery && (
             <span className="inline-flex items-center gap-1 rounded-full bg-brand-green/10 px-2 py-0.5 font-medium text-brand-green border border-brand-green/20">
               <Truck className="size-3" />
-              Доставка
+              {t('pharmacyCard.delivery')}
             </span>
           )}
 
           {item.hasBooking && (
             <span className="inline-flex items-center gap-1 rounded-full bg-brand-green/10 px-2 py-0.5 font-medium text-brand-green border border-brand-green/20">
               <ShoppingBag className="size-3" />
-              Бронь
+              {t('pharmacyCard.booking')}
             </span>
           )}
         </div>
@@ -86,7 +89,7 @@ export function PharmacyResultCard({ item }: PharmacyResultCardProps) {
       <div className="mt-4 flex items-center justify-between border-t border-border/50 pt-3">
         <div className="inline-flex flex-col justify-center rounded-lg bg-brand-green/10 border border-brand-green/25 px-2.5 py-1">
           <span className="block text-[9px] font-bold uppercase tracking-wider text-text-muted leading-tight">
-            ТОВАРІВ
+            {t('pharmacyCard.itemsCount')}
           </span>
           <span className="text-sm font-extrabold text-brand-green tracking-tight leading-tight">
             {item.medicinesCount.toLocaleString()}+
@@ -97,7 +100,7 @@ export function PharmacyResultCard({ item }: PharmacyResultCardProps) {
           href={`/catalog?tab=pharmacies`}
           className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-foreground shadow-xs hover:bg-brand-green/10 hover:border-brand-green/30 transition-colors cursor-pointer"
         >
-          <span>Переглянути</span>
+          <span>{t('pharmacyCard.view')}</span>
           <ArrowRight className="size-3.5" />
         </Link>
       </div>

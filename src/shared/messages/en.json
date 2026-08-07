@@ -246,7 +246,23 @@
       "form": "Dosage form",
       "dosage": "Dosage",
       "specialty": "Specialty",
-      "availableToday": "Available today"
+      "availableToday": "Available today",
+      "chain": "Pharmacy chain",
+      "service": "Services",
+      "city": "City",
+      "district": "District",
+      "distance": "Distance",
+      "rating": "Rating",
+      "reviews": "Reviews count"
+    },
+    "pharmacyCard": {
+      "district": "{district} district",
+      "open": "Open",
+      "closed": "Closed",
+      "delivery": "Delivery",
+      "booking": "Booking",
+      "itemsCount": "ITEMS",
+      "view": "View"
     },
     "options": {
       "category": {

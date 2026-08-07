@@ -246,7 +246,23 @@
       "form": "Форма випуску",
       "dosage": "Дозування",
       "specialty": "Спеціальність",
-      "availableToday": "Доступні сьогодні"
+      "availableToday": "Доступні сьогодні",
+      "chain": "Мережа аптек",
+      "service": "Послуги",
+      "city": "Місто",
+      "district": "Район",
+      "distance": "Відстань",
+      "rating": "Рейтинг",
+      "reviews": "Кількість відгуків"
+    },
+    "pharmacyCard": {
+      "district": "{district} район",
+      "open": "Відкрито",
+      "closed": "Зачинено",
+      "delivery": "Доставка",
+      "booking": "Бронь",
+      "itemsCount": "ТОВАРІВ",
+      "view": "Переглянути"
     },
     "options": {
       "category": {

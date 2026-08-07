@@ -105,12 +105,55 @@ export function getPharmacyConfig(t: TranslationFunction): FilterConfig {
   return {
     search: { key: 'q', placeholder: t('search.pharmacies') },
     sorts: [
-      { value: 'relevance', label: 'Рекомендовані' },
+      { value: 'relevance', label: t('sorts.relevance') },
       { value: 'rating', label: t('sorts.rating') },
-      { value: 'popular', label: 'Найбільше відгуків' },
+      { value: 'popular', label: t('sorts.reviews') },
       { value: 'nearest', label: t('sorts.nearest') },
       { value: 'alphabet', label: t('sorts.alphabet') },
     ],
-    filters: PHARMACY_CONFIG.filters,
+    filters: [
+      {
+        key: 'chain',
+        label: t('filterLabels.chain'),
+        type: 'radio',
+        options: PHARMACY_CONFIG.filters[0].options,
+      },
+      {
+        key: 'service',
+        label: t('filterLabels.service'),
+        type: 'radio',
+        options: PHARMACY_CONFIG.filters[1].options,
+      },
+      {
+        key: 'city',
+        label: t('filterLabels.city'),
+        type: 'radio',
+        options: PHARMACY_CONFIG.filters[2].options,
+      },
+      {
+        key: 'district',
+        label: t('filterLabels.district'),
+        type: 'radio',
+        options: PHARMACY_CONFIG.filters[3].options,
+      },
+      {
+        key: 'distance',
+        label: t('filterLabels.distance'),
+        type: 'radio',
+        options: PHARMACY_CONFIG.filters[4].options,
+      },
+      {
+        key: 'rating',
+        label: t('filterLabels.rating'),
+        type: 'radio',
+        options: PHARMACY_CONFIG.filters[5].options,
+      },
+      {
+        key: 'reviews',
+        label: t('filterLabels.reviews'),
+        type: 'radio',
+        options: PHARMACY_CONFIG.filters[6].options,
+      },
+    ],
   };
 }
