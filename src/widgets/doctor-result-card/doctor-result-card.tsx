@@ -1,6 +1,7 @@
 import { Briefcase, Building2, Clock3, Star } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/src/shared';
+import { Link } from '@/src/shared/configs';
 import { DoctorItem } from '@/src/entities/doctor/model';
 
 interface DoctorResultCardProps {
@@ -49,10 +50,11 @@ export default function DoctorResultCard({ item }: DoctorResultCardProps) {
           <span className="text-sm font-bold text-foreground">{item.price} ₴</span>
         </div>
 
-        <Button variant="default" size="sm" className="mt-4 w-full cursor-pointer">
-          {t('book')}
+        <Button asChild variant="default" size="sm" className="mt-4 w-full cursor-pointer">
+          <Link href="/doctor-appointment">{t('book')}</Link>
         </Button>
       </div>
     </article>
   );
 }
+
