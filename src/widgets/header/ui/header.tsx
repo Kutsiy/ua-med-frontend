@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import style from './header.module.css';
 import { LocalSwitcher, ChooseCity, AuthButtons } from '@/src/feature';
 import { Button, Logo, ShoppingCart } from '@/src/shared/ui';
-import { ChevronDown, ClipboardList } from 'lucide-react';
+import { ChevronDown, ClipboardList, HeartPulse } from 'lucide-react';
 import { Link } from '@/src/shared/configs';
 
 export function Header() {
@@ -27,7 +27,13 @@ export function Header() {
               <Button>
                 <ChevronDown /> {t('services')}
               </Button>
+              <Link href="/health-guide">
+                <Button className="cursor-pointer">
+                  <HeartPulse /> {t('healthGuide')}
+                </Button>
+              </Link>
             </div>
+
             <div>
               <div className="*:cursor-pointer ">
                 <LocalSwitcher />
