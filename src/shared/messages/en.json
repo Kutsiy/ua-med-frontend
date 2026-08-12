@@ -2,6 +2,7 @@
   "Header": {
     "catalog": "Catalog",
     "services": "Services",
+    "healthGuide": "Health Guide",
     "login": "Log in",
     "register": "Sign up",
     "city": "Odesa"
@@ -559,5 +560,23 @@
     "confirmedHeader": "Your appointment is confirmed!",
     "confirmedNotice": "We sent a confirmation to your phone number.",
     "backHome": "Return to Home Page"
+  },
+  "HealthGuide": {
+    "title": "Health Guide",
+    "subtitle": "Articles about symptoms, first aid, and medicine choices",
+    "crumbs": {
+      "guide": "Guide"
+    },
+    "searchPlaceholder": "Search articles by topic or symptom",
+    "recommended": "Recommended",
+    "readBtn": "Read",
+    "readMore": "Read more",
+    "categories": {
+      "all": "All",
+      "symptoms": "Symptoms",
+      "firstAid": "First Aid",
+      "medicineChoice": "Medicine Choice"
+    },
+    "emptyState": "No articles found in this category yet."
   }
 }
