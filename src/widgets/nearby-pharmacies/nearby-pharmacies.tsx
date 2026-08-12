@@ -3,6 +3,7 @@
 import { Clock, MapPin, Navigation, Star } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Button, SectionHeader } from '@/src/shared/ui';
+import { Link } from '@/src/shared/configs';
 
 const pharmacies = [
   {
@@ -79,11 +80,12 @@ export function NearbyPharmacies() {
               </div>
 
               <Button
+                asChild
                 variant="default"
                 size="sm"
                 className="mt-4 w-full cursor-pointer"
               >
-                {t('view')}
+                <Link href="/pharmacy">{t('view')}</Link>
               </Button>
             </article>
           ))}

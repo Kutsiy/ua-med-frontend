@@ -97,7 +97,7 @@ export function PharmacyResultCard({ item }: PharmacyResultCardProps) {
         </div>
 
         <Link
-          href={`/catalog?tab=pharmacies`}
+          href={`/pharmacy/${item.id}`}
           className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-foreground shadow-xs hover:bg-brand-green/10 hover:border-brand-green/30 transition-colors cursor-pointer"
         >
           <span>{t('pharmacyCard.view')}</span>
