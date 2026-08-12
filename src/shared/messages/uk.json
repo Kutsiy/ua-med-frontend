@@ -533,5 +533,31 @@
       "more": "Детальніше",
       "weekdaysHours": "Пн–Пт: 08:00–22:00"
     }
+  },
+  "DoctorAppointment": {
+    "title": "Запис до лікаря",
+    "subtitle": "Оберіть зручний час та підтвердіть бронювання онлайн",
+    "crumbs": {
+      "doctors": "Лікарі",
+      "booking": "Запис"
+    },
+    "step1": "1. Оберіть дату",
+    "step2": "2. Оберіть час",
+    "step3": "3. Причина візиту та контакти",
+    "reasonPlaceholder": "Коротко опишіть скарги або причину звернення",
+    "namePlaceholder": "Ваше ім'я",
+    "phonePlaceholder": "Номер телефону",
+    "summaryTitle": "Підсумок запису",
+    "doctorLabel": "Лікар",
+    "specialtyLabel": "Спеціальність",
+    "dateLabel": "Дата",
+    "timeLabel": "Час",
+    "priceLabel": "Вартість",
+    "confirmBtn": "Підтвердити запис",
+    "termsNotice": "Натискаючи кнопку, ви погоджуєтесь з умовами",
+    "confirmedTitle": "Запис підтверджено",
+    "confirmedHeader": "Ваш запис прийнято!",
+    "confirmedNotice": "Ми надіслали підтвердження на ваш номер телефону.",
+    "backHome": "Повернутися на головну"
   }
 }

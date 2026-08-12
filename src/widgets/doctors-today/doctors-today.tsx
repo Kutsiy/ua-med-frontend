@@ -3,6 +3,7 @@
 import { Briefcase, Building2, Clock3, Star } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Button, SectionHeader } from '@/src/shared/ui';
+import { Link } from '@/src/shared/configs';
 
 const doctors = [
   {
@@ -86,11 +87,12 @@ export function DoctorsToday() {
             </div>
 
             <Button
+              asChild
               variant="default"
               size="sm"
               className="mt-4 w-full cursor-pointer"
             >
-              {t('book')}
+              <Link href="/doctor-appointment">{t('book')}</Link>
             </Button>
           </article>
         ))}
@@ -98,3 +100,4 @@ export function DoctorsToday() {
     </section>
   );
 }
+
