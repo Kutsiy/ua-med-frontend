@@ -50,4 +50,3 @@ export function ArticleCard({ article }: ArticleCardProps) {
   );
 }
 
-export default ArticleCard;

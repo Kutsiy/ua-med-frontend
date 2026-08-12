@@ -85,7 +85,7 @@ export function NearbyPharmacies() {
                 size="sm"
                 className="mt-4 w-full cursor-pointer"
               >
-                <Link href="/pharmacy">{t('view')}</Link>
+                <Link href="/catalog?tab=pharmacies">{t('view')}</Link>
               </Button>
             </article>
           ))}

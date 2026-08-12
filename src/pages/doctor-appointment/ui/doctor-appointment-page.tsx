@@ -234,4 +234,3 @@ export function DoctorAppointmentPage() {
   );
 }
 
-export default DoctorAppointmentPage;

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "app/**/page.{js,jsx,ts,tsx}",
+    "app/**/layout.{js,jsx,ts,tsx}",
+    "src/pages/**/index.{js,jsx,ts,tsx}",
+    "src/pages/**/ui/*.{js,jsx,ts,tsx}",
+    "src/widgets/index.ts",
+    "src/widgets/*/index.ts",
+    "src/widgets/*/*.{js,jsx,ts,tsx}",
+    "src/entities/index.ts",
+    "src/entities/*/index.ts",
+    "src/entities/**/ui/*.{js,jsx,ts,tsx}",
+    "src/feature/index.ts",
+    "src/feature/*/index.ts",
+    "src/feature/**/ui/*.{js,jsx,ts,tsx}",
+    "src/shared/index.ts",
+    "src/shared/ui/index.ts",
+    "src/shared/ui/*/*.{js,jsx,ts,tsx}",
+    "src/shared/configs/index.ts",
+    "src/shared/configs/i18n/*.ts",
+    "src/shared/libs/index.ts",
+    "src/shared/models/**/index.ts",
+    "src/shared/models/**/store.ts",
+    "src/widgets/header/api/index.ts"
+  ],
+  "project": ["src/**/*.{js,jsx,ts,tsx}", "app/**/*.{js,jsx,ts,tsx}"],
+  "ignoreExportsUsedInFile": true,
+  "rules": {
+    "duplicates": "off"
+  },
+  "ignoreDependencies": [
+    "@apollo/client",
+    "@apollo/client-integration-nextjs",
+    "@tanstack/react-query",
+    "graphql",
+    "leaflet",
+    "react-hook-form",
+    "react-leaflet",
+    "rxjs",
+    "zod",
+    "@testing-library/dom",
+    "@testing-library/react",
+    "@types/leaflet"
+  ]
+}

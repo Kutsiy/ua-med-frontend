@@ -1,6 +1,6 @@
 'use client';
+
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
 import style from './header.module.css';
 import { LocalSwitcher, ChooseCity, AuthButtons } from '@/src/feature';
 import { Button, Logo, ShoppingCart } from '@/src/shared/ui';
@@ -19,19 +19,19 @@ export function Header() {
         <nav className="h-full flex-1 flex justify-between items-center">
           <div className="h-10 flex gap-4 items-center">
             <div className="flex gap-2 items-center">
-              <Link href="/catalog">
-                <Button className="cursor-pointer">
+              <Button asChild className="cursor-pointer">
+                <Link href="/catalog">
                   <ClipboardList /> {t('catalog')}
-                </Button>
-              </Link>
-              <Button>
+                </Link>
+              </Button>
+              <Button className="cursor-pointer">
                 <ChevronDown /> {t('services')}
               </Button>
-              <Link href="/health-guide">
-                <Button className="cursor-pointer">
+              <Button asChild className="cursor-pointer">
+                <Link href="/health-guide">
                   <HeartPulse /> {t('healthGuide')}
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
 
             <div>

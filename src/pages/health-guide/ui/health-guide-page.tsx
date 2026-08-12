@@ -160,4 +160,3 @@ export function HealthGuidePage() {
   );
 }
 
-export default HealthGuidePage;
