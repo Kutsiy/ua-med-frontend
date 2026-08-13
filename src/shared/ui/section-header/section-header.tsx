@@ -21,14 +21,8 @@ export function SectionHeader({
   return (
     <div className={cn('flex items-end justify-between mb-8', className)} {...props}>
       <div className="space-y-1">
-        <h2 className="text-3xl font-bold tracking-tight text-foreground">
-          {title}
-        </h2>
-        {subtitle && (
-          <p className="text-sm text-text-muted">
-            {subtitle}
-          </p>
-        )}
+        <h2 className="text-3xl font-bold tracking-tight text-foreground">{title}</h2>
+        {subtitle && <p className="text-sm text-text-muted">{subtitle}</p>}
       </div>
       {linkLabel && (
         <Link

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useSyncExternalStore } from 'react';
 
 interface MapViewProps {
   position: [number, number];
@@ -9,19 +9,29 @@ interface MapViewProps {
   className?: string;
 }
 
-export function MapView({ position, name = 'Аптека', zoom = 15, className = 'w-full h-full' }: MapViewProps) {
+const emptySubscribe = () => () => {};
+
+export function MapView({
+  position,
+  name = 'Аптека',
+  zoom = 15,
+  className = 'w-full h-full',
+}: MapViewProps) {
   const [lat, lng] = position;
-  const [isClient, setIsClient] = useState(false);
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
 
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - 0.005}%2C${lat - 0.003}%2C${lng + 0.005}%2C${lat + 0.003}&layer=mapnik&marker=${lat}%2C${lng}`;
+  const delta = 0.05 / Math.pow(2, zoom - 12);
+  const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - delta}%2C${lat - delta}%2C${lng + delta}%2C${lat + delta}&layer=mapnik&marker=${lat}%2C${lng}`;
 
   if (!isClient) {
     return (
-      <div className={`flex items-center justify-center bg-muted/40 text-text-muted text-xs ${className}`}>
+      <div
+        className={`flex items-center justify-center bg-muted/40 text-text-muted text-xs ${className}`}
+      >
         Завантаження карти...
       </div>
     );
@@ -40,5 +50,3 @@ export function MapView({ position, name = 'Аптека', zoom = 15, className 
     </div>
   );
 }
-
-export default MapView;

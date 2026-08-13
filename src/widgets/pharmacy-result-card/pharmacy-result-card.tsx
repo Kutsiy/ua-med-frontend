@@ -4,7 +4,7 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 import { MapPin, Navigation, Clock, Star, ArrowRight, ShoppingBag, Truck } from 'lucide-react';
 import { PharmacyItem } from '@/src/feature/pharmacy-search/model/get-pharmacies';
-import Link from 'next/link';
+import { Link } from '@/src/shared/configs';
 
 interface PharmacyResultCardProps {
   item: PharmacyItem;

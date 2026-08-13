@@ -2,14 +2,25 @@
 
 import React, { useState, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
-import { MapPin, Phone, Clock, Search, ArrowUpDown, Check, Building2, Clock3, ChevronDown } from 'lucide-react';
+import {
+  MapPin,
+  Phone,
+  Clock,
+  Search,
+  ArrowUpDown,
+  Check,
+  Building2,
+  Clock3,
+  ChevronDown,
+} from 'lucide-react';
 import { MEDICINE, MedicineDetail, PharmacyPrice } from '@/src/entities/medicine';
 
 interface PriceComparisonProps {
   medicine?: MedicineDetail;
 }
 
-type SortOption = 'price_asc' | 'price_desc' | 'distance_asc' | 'stock_desc' | 'is_24h' | 'name_asc';
+type SortOption =
+  'price_asc' | 'price_desc' | 'distance_asc' | 'stock_desc' | 'is_24h' | 'name_asc';
 
 export function PriceComparison({ medicine = MEDICINE }: PriceComparisonProps) {
   const t = useTranslations('MedicineDetails.priceComparison');
@@ -19,7 +30,10 @@ export function PriceComparison({ medicine = MEDICINE }: PriceComparisonProps) {
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [reservedIds, setReservedIds] = useState<string[]>([]);
 
-  const prices: PharmacyPrice[] = medicine.pharmacyPrices || MEDICINE.pharmacyPrices || [];
+  const prices: PharmacyPrice[] = useMemo(
+    () => medicine.pharmacyPrices || MEDICINE.pharmacyPrices || [],
+    [medicine.pharmacyPrices],
+  );
 
   const SORT_LABELS: Record<SortOption, string> = {
     price_asc: t('sortOptions.price_asc'),
@@ -69,9 +83,7 @@ export function PriceComparison({ medicine = MEDICINE }: PriceComparisonProps) {
         <div>
           <div className="flex items-center gap-2">
             <Building2 className="h-5 w-5 text-brand-green" />
-            <h2 className="text-xl font-extrabold text-foreground tracking-tight">
-              {t('title')}
-            </h2>
+            <h2 className="text-xl font-extrabold text-foreground tracking-tight">{t('title')}</h2>
           </div>
           <p className="mt-1 text-xs text-text-muted">
             {t('subtitle', { count: prices.length, name: medicine.name })}
@@ -109,7 +121,9 @@ export function PriceComparison({ medicine = MEDICINE }: PriceComparisonProps) {
             >
               <ArrowUpDown className="h-4 w-4 text-brand-green shrink-0" />
               <span>{SORT_LABELS[sortBy]}</span>
-              <ChevronDown className={`h-3.5 w-3.5 text-text-muted transition-transform duration-200 ${isSortOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown
+                className={`h-3.5 w-3.5 text-text-muted transition-transform duration-200 ${isSortOpen ? 'rotate-180' : ''}`}
+              />
             </button>
 
             {isSortOpen && (
@@ -187,7 +201,9 @@ export function PriceComparison({ medicine = MEDICINE }: PriceComparisonProps) {
                       {pharmacy.oldPrice} ₴
                     </span>
                   )}
-                  <span className="text-lg font-extrabold text-brand-green">{pharmacy.price} ₴</span>
+                  <span className="text-lg font-extrabold text-brand-green">
+                    {pharmacy.price} ₴
+                  </span>
                   <span className="block text-[10px] text-emerald-600 font-medium">
                     {t('inStockCount', { count: pharmacy.stockCount || 5 })}
                   </span>
@@ -217,9 +233,7 @@ export function PriceComparison({ medicine = MEDICINE }: PriceComparisonProps) {
         })}
 
         {filteredPrices.length === 0 && (
-          <div className="py-8 text-center text-xs text-text-muted">
-            {t('nothingFound')}
-          </div>
+          <div className="py-8 text-center text-xs text-text-muted">{t('nothingFound')}</div>
         )}
       </div>
     </section>

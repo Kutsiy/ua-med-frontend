@@ -32,9 +32,7 @@ export function HowItWorks() {
           <h2 className="text-pretty text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             {t('title')}
           </h2>
-          <p className="mt-2 text-text-muted">
-            {t('subtitle')}
-          </p>
+          <p className="mt-2 text-text-muted">{t('subtitle')}</p>
         </div>
 
         <ol className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -54,9 +52,7 @@ export function HowItWorks() {
                 <h3 className="mt-4 font-semibold text-foreground">
                   {t(`steps.${step.id}.title`)}
                 </h3>
-                <p className="mt-1 text-sm text-text-muted">
-                  {t(`steps.${step.id}.text`)}
-                </p>
+                <p className="mt-1 text-sm text-text-muted">{t(`steps.${step.id}.text`)}</p>
               </li>
             );
           })}

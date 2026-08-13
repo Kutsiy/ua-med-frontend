@@ -40,9 +40,7 @@ export function MedicineFaq() {
     <section className="mt-12 rounded-2xl border border-border bg-card p-6 shadow-xs">
       <div className="flex items-center gap-2 border-b border-border pb-4">
         <HelpCircle className="h-5 w-5 text-brand-green" />
-        <h2 className="text-xl font-extrabold text-foreground tracking-tight">
-          {t('title')}
-        </h2>
+        <h2 className="text-xl font-extrabold text-foreground tracking-tight">{t('title')}</h2>
       </div>
 
       <div className="mt-4 space-y-3">

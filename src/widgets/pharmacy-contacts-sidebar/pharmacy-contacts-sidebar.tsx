@@ -19,7 +19,10 @@ export function PharmacyContactsSidebar({ phone, address }: PharmacyContactsSide
       <ul className="mt-3 space-y-3 text-sm">
         <li className="inline-flex items-start gap-2 text-text-muted">
           <Phone className="mt-0.5 h-4 w-4 text-brand-green shrink-0" />
-          <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} className="hover:text-brand-green transition-colors">
+          <a
+            href={`tel:${phone.replace(/[^\d+]/g, '')}`}
+            className="hover:text-brand-green transition-colors"
+          >
             {phone}
           </a>
         </li>

@@ -53,7 +53,10 @@ export function ChooseCity() {
           <div className="flex flex-col border-b border-primary/20 pb-3">
             <ChooseCityInput />
             <div className="mt-2.5">
-              <Badge variant="clickable" className="bg-primary-vivid text-primary-foreground font-medium">
+              <Badge
+                variant="clickable"
+                className="bg-primary-vivid text-primary-foreground font-medium"
+              >
                 {t(`cities.${selectedCity}`)}
               </Badge>
             </div>
@@ -65,7 +68,11 @@ export function ChooseCity() {
                 <Badge
                   variant="clickable"
                   onClick={() => setSelectedCity(city.key)}
-                  className={selectedCity === city.key ? 'bg-primary-vivid text-primary-foreground font-medium' : ''}
+                  className={
+                    selectedCity === city.key
+                      ? 'bg-primary-vivid text-primary-foreground font-medium'
+                      : ''
+                  }
                 >
                   {t(city.labelKey)}
                 </Badge>

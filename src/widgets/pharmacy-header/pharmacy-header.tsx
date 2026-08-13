@@ -40,7 +40,9 @@ export function PharmacyHeader({ title, subtitle, crumbs }: PharmacyHeaderProps)
             </nav>
           </div>
         )}
-        <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">{title}</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+          {title}
+        </h1>
         {subtitle && <p className="mt-1 text-sm text-text-muted">{subtitle}</p>}
       </div>
     </div>

@@ -49,4 +49,3 @@ export function ArticleCard({ article }: ArticleCardProps) {
     </article>
   );
 }
-

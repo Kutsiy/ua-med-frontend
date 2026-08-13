@@ -1,7 +1,16 @@
 'use client';
 
 import { useMemo, useState, useEffect } from 'react';
-import { Search, SlidersHorizontal, X, Inbox, Pill, Stethoscope, Store, RotateCcw } from 'lucide-react';
+import {
+  Search,
+  SlidersHorizontal,
+  X,
+  Inbox,
+  Pill,
+  Stethoscope,
+  Store,
+  RotateCcw,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { Skeleton } from '@/src/shared/ui/skeleton/skeleton';
@@ -22,7 +31,7 @@ import { PHARMACY_CONFIG, getPharmacyConfig } from '@/src/feature/pharmacy-searc
 import { getPharmacies } from '@/src/feature/pharmacy-search/model/get-pharmacies';
 import { getMedicineConfig, getMedicines, MEDICINE_CONFIG } from '@/src/entities/medicine';
 import { applyFilters, countActive } from '@/src/shared/libs/filters';
-import { buildDefaults, buildSchema, useFilterState } from '@/src/shared/libs/url-filters';
+import { buildDefaults, useFilterState } from '@/src/shared/libs/url-filters';
 
 const DEFAULTS = {
   tab: 'medicines',
@@ -43,10 +52,12 @@ export function CatalogPage() {
 
   const medicineData = useMemo(() => getMedicines(t), [t]);
   const doctorData = useMemo(() => getDoctors(t), [t]);
-  const pharmacyData = useMemo(() => getPharmacies(t), [t]);
+  const pharmacyData = useMemo(() => getPharmacies(), []);
 
-  const tab = state.tab === 'doctors' ? 'doctors' : state.tab === 'pharmacies' ? 'pharmacies' : 'medicines';
-  const config = tab === 'doctors' ? doctorConfig : tab === 'pharmacies' ? pharmacyConfig : medicineConfig;
+  const tab =
+    state.tab === 'doctors' ? 'doctors' : state.tab === 'pharmacies' ? 'pharmacies' : 'medicines';
+  const config =
+    tab === 'doctors' ? doctorConfig : tab === 'pharmacies' ? pharmacyConfig : medicineConfig;
   const data = tab === 'doctors' ? doctorData : tab === 'pharmacies' ? pharmacyData : medicineData;
 
   const TABS = useMemo(
@@ -59,7 +70,6 @@ export function CatalogPage() {
   );
 
   useEffect(() => {
-    setLoading(true);
     const timer = setTimeout(() => setLoading(false), 350);
     return () => clearTimeout(timer);
   }, [tab]);
@@ -88,6 +98,7 @@ export function CatalogPage() {
               <button
                 key={tItem.value}
                 onClick={() => {
+                  setLoading(true);
                   const cfg =
                     tItem.value === 'doctors'
                       ? doctorConfig

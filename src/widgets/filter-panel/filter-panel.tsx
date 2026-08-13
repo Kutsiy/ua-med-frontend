@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, Search as SearchIcon, CheckCircle2, Circle } from 'lucide-react';
-import { useTranslations } from 'next-intl';
 
 interface FilterPanelProps {
   config: any;
@@ -12,8 +11,6 @@ interface FilterPanelProps {
 const INITIAL_VISIBLE_COUNT = 6;
 
 export default function FilterPanel({ config, state, update }: FilterPanelProps) {
-  const t = useTranslations('Catalog');
-
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
   const [searchQueries, setSearchQueries] = useState<Record<string, string>>({});
   const [expandedLists, setExpandedLists] = useState<Record<string, boolean>>({});
@@ -42,7 +39,10 @@ export default function FilterPanel({ config, state, update }: FilterPanelProps)
         const isListExpanded = expandedLists[filterKey] || false;
 
         const isSelectActive =
-          (f.type === 'select' || f.type === 'searchable-select' || f.type === 'radio' || f.type === 'pills') &&
+          (f.type === 'select' ||
+            f.type === 'searchable-select' ||
+            f.type === 'radio' ||
+            f.type === 'pills') &&
           state[filterKey] &&
           state[filterKey] !== 'all';
         const isRangeActive =

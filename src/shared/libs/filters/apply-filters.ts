@@ -60,7 +60,11 @@ export function applyFilters(data: any[], config: any, state: Record<string, any
         if (!isNaN(minReviews)) {
           result = result.filter((item) => (item.reviews || 0) >= minReviews);
         }
-      } else if ((f.type === 'select' || f.type === 'searchable-select' || f.type === 'radio') && val && val !== 'all') {
+      } else if (
+        (f.type === 'select' || f.type === 'searchable-select' || f.type === 'radio') &&
+        val &&
+        val !== 'all'
+      ) {
         result = result.filter((item) => {
           const target = item[f.key || f.id];
           if (Array.isArray(target)) {

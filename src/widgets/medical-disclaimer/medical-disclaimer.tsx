@@ -13,9 +13,7 @@ export function MedicalDisclaimer() {
         <AlertTriangle className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
         <div className="text-xs space-y-1">
           <h4 className="font-bold">{t('title')}</h4>
-          <p className="leading-relaxed opacity-90">
-            {t('text')}
-          </p>
+          <p className="leading-relaxed opacity-90">{t('text')}</p>
         </div>
       </div>
     </div>

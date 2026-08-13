@@ -4,7 +4,6 @@ export function countActive(config: any, state: Record<string, any>): number {
   if (state.q && state.q.trim()) count++;
 
   if (config.filters) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     config.filters.forEach((f: any) => {
       const val = state[f.id];
       if ((f.type === 'select' || f.type === 'searchable-select') && val && val !== 'all') {

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import { Link } from '@/src/shared/configs';
 import { useTranslations } from 'next-intl';
 import { Pill, Star, ArrowRight } from 'lucide-react';
 import { MedicineMiniItem } from '../model/details-types';

@@ -14,9 +14,10 @@ export function PharmacyAssortment({ assortment }: PharmacyAssortmentProps) {
   const t = useTranslations('PharmacyDetails.assortment');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredAssortment = assortment.filter((item) =>
-    item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    item.form.toLowerCase().includes(searchQuery.toLowerCase())
+  const filteredAssortment = assortment.filter(
+    (item) =>
+      item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      item.form.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   return (
@@ -28,7 +29,9 @@ export function PharmacyAssortment({ assortment }: PharmacyAssortmentProps) {
           </div>
           <div>
             <h2 className="text-lg font-extrabold tracking-tight text-foreground">{t('title')}</h2>
-            <p className="text-xs text-text-muted">{t('foundCount', { count: filteredAssortment.length })}</p>
+            <p className="text-xs text-text-muted">
+              {t('foundCount', { count: filteredAssortment.length })}
+            </p>
           </div>
         </div>
 
@@ -89,9 +92,7 @@ export function PharmacyAssortment({ assortment }: PharmacyAssortmentProps) {
             </div>
           ))
         ) : (
-          <div className="py-8 text-center text-xs text-text-muted">
-            {t('nothingFound')}
-          </div>
+          <div className="py-8 text-center text-xs text-text-muted">{t('nothingFound')}</div>
         )}
       </div>
     </div>

@@ -29,7 +29,9 @@ export default function FilterChips({ config, state, update, onClear }: FilterCh
         f.type === 'searchable-select' ||
         f.type === 'radio' ||
         f.type === 'pills' ||
-        ['chain', 'service', 'city', 'district', 'distance', 'rating', 'reviews'].includes(filterKey)
+        ['chain', 'service', 'city', 'district', 'distance', 'rating', 'reviews'].includes(
+          filterKey,
+        )
       ) {
         const val = state[filterKey];
         if (val && val !== 'all') {

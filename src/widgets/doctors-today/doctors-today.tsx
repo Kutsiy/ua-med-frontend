@@ -54,9 +54,7 @@ export function DoctorsToday() {
                 <h3 className="truncate font-semibold text-foreground">
                   {t(`doctorsList.${d.id}.name`)}
                 </h3>
-                <p className="text-sm text-text-muted">
-                  {t(`doctorsList.${d.id}.specialty`)}
-                </p>
+                <p className="text-sm text-text-muted">{t(`doctorsList.${d.id}.specialty`)}</p>
               </div>
             </div>
 
@@ -81,17 +79,10 @@ export function DoctorsToday() {
                 <Clock3 className="size-4" />
                 {t('todayAt', { time: d.time })}
               </span>
-              <span className="text-sm font-bold text-foreground">
-                {d.price} ₴
-              </span>
+              <span className="text-sm font-bold text-foreground">{d.price} ₴</span>
             </div>
 
-            <Button
-              asChild
-              variant="default"
-              size="sm"
-              className="mt-4 w-full cursor-pointer"
-            >
+            <Button asChild variant="default" size="sm" className="mt-4 w-full cursor-pointer">
               <Link href="/doctor-appointment">{t('book')}</Link>
             </Button>
           </article>
@@ -100,4 +91,3 @@ export function DoctorsToday() {
     </section>
   );
 }
-

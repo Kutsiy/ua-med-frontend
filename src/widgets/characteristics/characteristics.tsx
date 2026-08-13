@@ -20,7 +20,10 @@ export function Characteristics({ medicine = MEDICINE }: CharacteristicsProps) {
     { label: t('labels.dosage'), value: medicine.dosage },
     { label: t('labels.form'), value: medicine.form },
     { label: t('labels.package'), value: medicine.packageQuantity || '24 шт.' },
-    { label: t('labels.prescription'), value: medicine.prescriptionRequired ? t('prescriptionYes') : t('prescriptionNo') },
+    {
+      label: t('labels.prescription'),
+      value: medicine.prescriptionRequired ? t('prescriptionYes') : t('prescriptionNo'),
+    },
     { label: t('labels.barcode'), value: medicine.barcode || '5054563 09874 5' },
   ];
 
@@ -28,9 +31,7 @@ export function Characteristics({ medicine = MEDICINE }: CharacteristicsProps) {
     <section className="mt-12 rounded-2xl border border-border bg-card p-6 shadow-xs">
       <div className="flex items-center gap-2 border-b border-border pb-4 mb-4">
         <Sliders className="h-5 w-5 text-brand-green" />
-        <h2 className="text-xl font-extrabold text-foreground tracking-tight">
-          {t('title')}
-        </h2>
+        <h2 className="text-xl font-extrabold text-foreground tracking-tight">{t('title')}</h2>
       </div>
 
       <div className="overflow-hidden rounded-2xl border border-border bg-card">

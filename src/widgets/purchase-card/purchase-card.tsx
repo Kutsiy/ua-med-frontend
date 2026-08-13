@@ -38,11 +38,17 @@ export function PurchaseCard({ medicine }: PurchaseCardProps) {
     <div className="rounded-2xl border border-border bg-card p-6 shadow-md shadow-brand-green/5">
       <div className="flex items-baseline justify-between border-b border-border pb-4">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-text-muted">{t('priceFrom')}</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-text-muted">
+            {t('priceFrom')}
+          </span>
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-black text-brand-green tracking-tight">{totalPrice} ₴</span>
+            <span className="text-3xl font-black text-brand-green tracking-tight">
+              {totalPrice} ₴
+            </span>
             {medicine.maxPrice > medicine.minPrice && (
-              <span className="text-xs text-text-muted">{t('priceTo', { price: medicine.maxPrice * quantity })}</span>
+              <span className="text-xs text-text-muted">
+                {t('priceTo', { price: medicine.maxPrice * quantity })}
+              </span>
             )}
           </div>
         </div>
@@ -53,7 +59,9 @@ export function PurchaseCard({ medicine }: PurchaseCardProps) {
 
       {medicine.dosagesAvailable && medicine.dosagesAvailable.length > 0 && (
         <div className="mt-4">
-          <label className="block text-xs font-semibold text-text-muted mb-2">{t('dosageForm')}</label>
+          <label className="block text-xs font-semibold text-text-muted mb-2">
+            {t('dosageForm')}
+          </label>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             {medicine.dosagesAvailable.map((dos) => {
               const active = selectedDosage === dos;
@@ -123,9 +131,7 @@ export function PurchaseCard({ medicine }: PurchaseCardProps) {
       <div className="mt-5 space-y-2.5 border-t border-border pt-4 text-xs text-text-muted">
         <div className="flex items-center gap-2.5">
           <MapPin className="h-4 w-4 shrink-0 text-brand-green" />
-          <span>
-            {t('pharmaciesFound', { count: actualPharmaciesCount })}
-          </span>
+          <span>{t('pharmaciesFound', { count: actualPharmaciesCount })}</span>
         </div>
         <div className="flex items-center gap-2.5">
           <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />

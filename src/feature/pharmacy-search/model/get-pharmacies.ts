@@ -1,5 +1,3 @@
-import { TranslationFunction } from '@/src/shared/types';
-
 export interface PharmacyItem {
   id: string;
   name: string;
@@ -113,8 +111,8 @@ export const PHARMACIES: PharmacyItem[] = [
     chain: 'Мед-Сервіс',
     initialLetter: 'М',
     city: 'Київ',
-    district: 'Солом\'янський',
-    address: 'вул. Антоновича, 45, Солом\'янський',
+    district: "Солом'янський",
+    address: "вул. Антоновича, 45, Солом'янський",
     rating: 4.6,
     reviews: 140,
     distance: '3.4 км від вас',
@@ -235,6 +233,6 @@ export const PHARMACIES: PharmacyItem[] = [
   },
 ];
 
-export function getPharmacies(t?: TranslationFunction): PharmacyItem[] {
+export function getPharmacies(): PharmacyItem[] {
   return PHARMACIES;
 }

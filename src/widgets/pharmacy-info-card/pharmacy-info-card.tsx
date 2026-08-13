@@ -26,14 +26,17 @@ export function PharmacyInfoCard({ pharmacy }: PharmacyInfoCardProps) {
             <MapPin className="h-4 w-4 text-brand-green shrink-0" /> {pharmacy.address}
           </p>
           <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-text-muted">
-            <Clock className="h-4 w-4 text-brand-green shrink-0" /> {t('today', { hours: hoursFormatted })}
+            <Clock className="h-4 w-4 text-brand-green shrink-0" />{' '}
+            {t('today', { hours: hoursFormatted })}
           </p>
         </div>
         <div className="flex items-center gap-2 rounded-lg bg-accent/60 px-3 py-2 border border-border/50">
           <Star className="h-5 w-5 fill-amber-400 text-amber-400" />
           <div>
             <p className="text-sm font-bold text-foreground leading-tight">{pharmacy.rating}</p>
-            <p className="text-xs text-text-muted leading-tight">{t('reviewsCount', { count: pharmacy.reviewsCount })}</p>
+            <p className="text-xs text-text-muted leading-tight">
+              {t('reviewsCount', { count: pharmacy.reviewsCount })}
+            </p>
           </div>
         </div>
       </div>

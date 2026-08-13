@@ -35,7 +35,6 @@ export function MedicineDetailsPage({ id }: MedicineDetailsPageProps) {
   const medicine = useMemo(() => getMedicineDetailById(id), [id]);
 
   useEffect(() => {
-    setLoading(true);
     const timer = setTimeout(() => setLoading(false), 300);
     return () => clearTimeout(timer);
   }, [id]);
@@ -81,10 +80,7 @@ export function MedicineDetailsPage({ id }: MedicineDetailsPageProps) {
 
         <Characteristics medicine={medicine} />
 
-        <MedicineSection
-          title={t('analogues.title')}
-          subtitle={t('analogues.subtitle')}
-        >
+        <MedicineSection title={t('analogues.title')} subtitle={t('analogues.subtitle')}>
           {ANALOGUES.map((a) => (
             <MedicineMiniCard key={a.name} item={a} />
           ))}
@@ -92,17 +88,16 @@ export function MedicineDetailsPage({ id }: MedicineDetailsPageProps) {
 
         <MedicineSection
           title={t('substitutes.title')}
-          subtitle={t('substitutes.subtitle', { substance: medicine.activeSubstance.split(' ')[0] || 'Ібупрофен' })}
+          subtitle={t('substitutes.subtitle', {
+            substance: medicine.activeSubstance.split(' ')[0] || 'Ібупрофен',
+          })}
         >
           {SUBSTITUTES.map((a) => (
             <MedicineMiniCard key={a.name} item={a} />
           ))}
         </MedicineSection>
 
-        <MedicineSection
-          title={t('related.title')}
-          subtitle={t('related.subtitle')}
-        >
+        <MedicineSection title={t('related.title')} subtitle={t('related.subtitle')}>
           {RELATED.map((a) => (
             <MedicineMiniCard key={a.name} item={a} />
           ))}
@@ -112,10 +107,7 @@ export function MedicineDetailsPage({ id }: MedicineDetailsPageProps) {
 
         <MedicineFaq />
 
-        <MedicineSection
-          title={t('popular.title')}
-          subtitle={t('popular.subtitle')}
-        >
+        <MedicineSection title={t('popular.title')} subtitle={t('popular.subtitle')}>
           {POPULAR.map((a) => (
             <MedicineMiniCard key={a.name} item={a} />
           ))}

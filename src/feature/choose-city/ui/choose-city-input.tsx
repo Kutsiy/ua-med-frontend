@@ -12,7 +12,9 @@ export function ChooseCityInput() {
   return (
     <InputGroup>
       <InputGroupInput
-        onInput={(e: any) => setValue(e.target?.value || '')}
+        onInput={(e: React.FormEvent<HTMLInputElement>) =>
+          setValue((e.target as HTMLInputElement).value || '')
+        }
         value={value}
         placeholder={t('placeholder')}
       />

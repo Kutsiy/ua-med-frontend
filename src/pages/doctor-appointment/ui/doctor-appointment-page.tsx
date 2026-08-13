@@ -12,7 +12,7 @@ const DOCTOR = {
   specialty: 'Сімейний лікар',
   experience: '12 років досвіду',
   rating: 4.9,
-  clinic: 'Клініка «Здоров\'я»',
+  clinic: "Клініка «Здоров'я»",
   price: 350,
   img: 'https://media.base44.com/images/public/6a5cd168cf8e2065bbd2cd6d/ba4e749be_generated_fb134cea.png',
 };
@@ -45,7 +45,10 @@ export function DoctorAppointmentPage() {
       <div>
         <PageHeader
           title={t('confirmedTitle')}
-          crumbs={[{ label: t('crumbs.doctors'), href: '/catalog?tab=doctors' }, { label: t('crumbs.booking') }]}
+          crumbs={[
+            { label: t('crumbs.doctors'), href: '/catalog?tab=doctors' },
+            { label: t('crumbs.booking') },
+          ]}
         />
         <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
           <div className="rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
@@ -83,7 +86,10 @@ export function DoctorAppointmentPage() {
       <PageHeader
         title={t('title')}
         subtitle={t('subtitle')}
-        crumbs={[{ label: t('crumbs.doctors'), href: '/catalog?tab=doctors' }, { label: t('crumbs.booking') }]}
+        crumbs={[
+          { label: t('crumbs.doctors'), href: '/catalog?tab=doctors' },
+          { label: t('crumbs.booking') },
+        ]}
       />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -233,4 +239,3 @@ export function DoctorAppointmentPage() {
     </div>
   );
 }
-

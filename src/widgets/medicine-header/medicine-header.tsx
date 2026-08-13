@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
+import { Link } from '@/src/shared/configs';
 import { useTranslations } from 'next-intl';
 import { ChevronRight, Star, Share2, Heart, ShieldCheck, FileText, Home } from 'lucide-react';
 import { MedicineDetail } from '@/src/entities/medicine';
@@ -28,8 +28,14 @@ export function MedicineHeader({ medicine }: MedicineHeaderProps) {
       <div className="pointer-events-none absolute h-[500px] top-[-380px] w-full bg-radial from-primary/85 to-primary/20 rounded-full z-0 blur-2xl"></div>
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-2">
-          <nav aria-label="Breadcrumb" className="inline-flex items-center gap-1.5 text-xs text-text-muted bg-card/60 border border-border/60 backdrop-blur-sm rounded-full px-3.5 py-1.5">
-            <Link href="/" className="inline-flex items-center gap-1 hover:text-foreground transition-colors">
+          <nav
+            aria-label="Breadcrumb"
+            className="inline-flex items-center gap-1.5 text-xs text-text-muted bg-card/60 border border-border/60 backdrop-blur-sm rounded-full px-3.5 py-1.5"
+          >
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+            >
               <Home className="h-3.5 w-3.5" />
               {t('breadcrumbs.home')}
             </Link>
@@ -68,9 +74,13 @@ export function MedicineHeader({ medicine }: MedicineHeaderProps) {
             </h1>
 
             <p className="mt-1 text-xs text-text-muted sm:text-sm">
-              {t('activeSubstance')} <span className="font-semibold text-foreground">{medicine.activeSubstance}</span>
+              {t('activeSubstance')}{' '}
+              <span className="font-semibold text-foreground">{medicine.activeSubstance}</span>
               {' • '}
-              {t('manufacturer')} <span className="font-medium text-foreground">{medicine.manufacturer} ({medicine.country})</span>
+              {t('manufacturer')}{' '}
+              <span className="font-medium text-foreground">
+                {medicine.manufacturer} ({medicine.country})
+              </span>
             </p>
           </div>
 
@@ -78,7 +88,9 @@ export function MedicineHeader({ medicine }: MedicineHeaderProps) {
             <div className="flex items-center gap-1.5 rounded-xl bg-accent px-3 py-1.5 text-xs">
               <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
               <span className="font-bold text-foreground">{medicine.rating}</span>
-              <span className="text-text-muted">{t('reviewsCount', { count: medicine.reviewsCount })}</span>
+              <span className="text-text-muted">
+                {t('reviewsCount', { count: medicine.reviewsCount })}
+              </span>
             </div>
 
             <button

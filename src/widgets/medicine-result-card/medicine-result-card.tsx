@@ -1,7 +1,7 @@
 import { Pill, MapPin, Star, Package, ArrowRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-import Link from 'next/link';
+import { Link } from '@/src/shared/configs';
 import { MedicineItem } from '@/src/entities/medicine';
 
 interface MedicineResultCardProps {
@@ -11,9 +11,7 @@ interface MedicineResultCardProps {
 export default function MedicineResultCard({ item }: MedicineResultCardProps) {
   const t = useTranslations('Catalog');
 
-  const formattedForm = item.form.includes(',')
-    ? item.form.replace(/,\s*/, ' · ')
-    : item.form;
+  const formattedForm = item.form.includes(',') ? item.form.replace(/,\s*/, ' · ') : item.form;
 
   return (
     <article className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-xs transition-all hover:shadow-md">
@@ -23,7 +21,9 @@ export default function MedicineResultCard({ item }: MedicineResultCardProps) {
             <Pill className="size-5 text-brand-green" />
           </div>
           <div className="min-w-0 flex-1">
-            <h3 className="font-bold text-[var(--foreground)] text-base leading-snug line-clamp-1">{item.name}</h3>
+            <h3 className="font-bold text-[var(--foreground)] text-base leading-snug line-clamp-1">
+              {item.name}
+            </h3>
             <p className="mt-0.5 text-xs text-[var(--text-muted)] line-clamp-1">{formattedForm}</p>
           </div>
         </div>
@@ -47,7 +47,9 @@ export default function MedicineResultCard({ item }: MedicineResultCardProps) {
           </div>
           <div className="flex items-center gap-1.5">
             <Package className="size-3.5 shrink-0 text-brand-green" />
-            <span className="font-medium text-[var(--foreground)] truncate">{item.pharmacyName || 'Подорожник'}</span>
+            <span className="font-medium text-[var(--foreground)] truncate">
+              {item.pharmacyName || 'Подорожник'}
+            </span>
           </div>
         </div>
       </div>

@@ -45,12 +45,8 @@ export function Hero() {
         <div className="px-2 p-1.5 rounded-lg bg-background text-foreground text-sm font-medium border border-border">
           {t('stats')}
         </div>
-        <div className="text-5xl font-bold text-foreground">
-          {t('title')}
-        </div>
-        <div className="text-lg text-text-muted">
-          {t('subtitle')}
-        </div>
+        <div className="text-5xl font-bold text-foreground">{t('title')}</div>
+        <div className="text-lg text-text-muted">{t('subtitle')}</div>
         <div className="flex flex-wrap gap-2 justify-center">
           {badges.map((item) => {
             const isActive = activeTab === item.id;

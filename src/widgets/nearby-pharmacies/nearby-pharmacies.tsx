@@ -62,11 +62,7 @@ export function NearbyPharmacies() {
                     p.open ? 'text-success' : 'text-danger'
                   }`}
                 >
-                  <span
-                    className={`size-2 rounded-full ${
-                      p.open ? 'bg-success' : 'bg-danger'
-                    }`}
-                  />
+                  <span className={`size-2 rounded-full ${p.open ? 'bg-success' : 'bg-danger'}`} />
                   {p.open ? t('open') : t('closed')}
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-text-muted">
@@ -79,12 +75,7 @@ export function NearbyPharmacies() {
                 </span>
               </div>
 
-              <Button
-                asChild
-                variant="default"
-                size="sm"
-                className="mt-4 w-full cursor-pointer"
-              >
+              <Button asChild variant="default" size="sm" className="mt-4 w-full cursor-pointer">
                 <Link href="/catalog?tab=pharmacies">{t('view')}</Link>
               </Button>
             </article>

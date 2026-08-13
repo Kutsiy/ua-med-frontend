@@ -130,7 +130,8 @@ export const ANALOGUES: MedicineMiniItem[] = [
     price: 185,
     rating: 4.8,
     reviewsCount: 64,
-    image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=400&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=400&auto=format&fit=crop',
     category: 'Анальгетики',
     badge: 'Швидка дія',
   },
@@ -141,7 +142,8 @@ export const ANALOGUES: MedicineMiniItem[] = [
     price: 340,
     rating: 4.9,
     reviewsCount: 210,
-    image: 'https://images.unsplash.com/photo-1577401239170-897942555fb3?q=80&w=400&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1577401239170-897942555fb3?q=80&w=400&auto=format&fit=crop',
     category: 'НПЗЗ',
     badge: 'Топ продажів',
   },
@@ -152,7 +154,8 @@ export const ANALOGUES: MedicineMiniItem[] = [
     price: 135,
     rating: 4.6,
     reviewsCount: 32,
-    image: 'https://images.unsplash.com/photo-1471864190281-a93a3070b6de?q=80&w=400&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1471864190281-a93a3070b6de?q=80&w=400&auto=format&fit=crop',
     category: 'Анальгетики',
   },
   {
@@ -162,7 +165,8 @@ export const ANALOGUES: MedicineMiniItem[] = [
     price: 98,
     rating: 4.7,
     reviewsCount: 95,
-    image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=400&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=400&auto=format&fit=crop',
     category: 'Сильний біль',
   },
 ];
@@ -176,7 +180,8 @@ export const SUBSTITUTES: MedicineMiniItem[] = [
     oldPrice: 78,
     rating: 4.7,
     reviewsCount: 88,
-    image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=400&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=400&auto=format&fit=crop',
     category: 'Україна',
     badge: 'Вигідна ціна',
   },
@@ -187,7 +192,8 @@ export const SUBSTITUTES: MedicineMiniItem[] = [
     price: 128,
     rating: 4.8,
     reviewsCount: 54,
-    image: 'https://images.unsplash.com/photo-1577401239170-897942555fb3?q=80&w=400&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1577401239170-897942555fb3?q=80&w=400&auto=format&fit=crop',
     category: 'Німеччина',
   },
   {
@@ -197,7 +203,8 @@ export const SUBSTITUTES: MedicineMiniItem[] = [
     price: 110,
     rating: 4.6,
     reviewsCount: 41,
-    image: 'https://images.unsplash.com/photo-1471864190281-a93a3070b6de?q=80&w=400&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1471864190281-a93a3070b6de?q=80&w=400&auto=format&fit=crop',
     category: 'Індія',
   },
   {
@@ -207,7 +214,8 @@ export const SUBSTITUTES: MedicineMiniItem[] = [
     price: 85,
     rating: 4.9,
     reviewsCount: 77,
-    image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=400&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=400&auto=format&fit=crop',
     category: 'Для дітей',
   },
 ];
@@ -220,7 +228,8 @@ export const RELATED: MedicineMiniItem[] = [
     price: 142,
     rating: 4.8,
     reviewsCount: 115,
-    image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=400&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=400&auto=format&fit=crop',
     category: 'Шлунковий захист',
     badge: 'Рекомендовано',
   },
@@ -231,7 +240,8 @@ export const RELATED: MedicineMiniItem[] = [
     price: 24,
     rating: 4.9,
     reviewsCount: 30,
-    image: 'https://images.unsplash.com/photo-1548839140-29a749e1bc4e?q=80&w=400&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1548839140-29a749e1bc4e?q=80&w=400&auto=format&fit=crop',
     category: 'Супутні товари',
   },
   {
@@ -241,7 +251,8 @@ export const RELATED: MedicineMiniItem[] = [
     price: 195,
     rating: 4.7,
     reviewsCount: 49,
-    image: 'https://images.unsplash.com/photo-1584017911766-d451b3d0e843?q=80&w=400&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1584017911766-d451b3d0e843?q=80&w=400&auto=format&fit=crop',
     category: 'Медвироби',
   },
 ];
@@ -254,7 +265,8 @@ export const POPULAR: MedicineMiniItem[] = [
     price: 22,
     rating: 4.8,
     reviewsCount: 340,
-    image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=400&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=400&auto=format&fit=crop',
     category: 'Жарознижувальні',
   },
   {
@@ -264,7 +276,8 @@ export const POPULAR: MedicineMiniItem[] = [
     price: 280,
     rating: 4.9,
     reviewsCount: 198,
-    image: 'https://images.unsplash.com/photo-1577401239170-897942555fb3?q=80&w=400&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1577401239170-897942555fb3?q=80&w=400&auto=format&fit=crop',
     category: 'Вітаміни',
     badge: 'Хіт',
   },
@@ -275,7 +288,8 @@ export const POPULAR: MedicineMiniItem[] = [
     price: 115,
     rating: 4.6,
     reviewsCount: 82,
-    image: 'https://images.unsplash.com/photo-1471864190281-a93a3070b6de?q=80&w=400&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1471864190281-a93a3070b6de?q=80&w=400&auto=format&fit=crop',
     category: 'Антибіотики',
   },
   {
@@ -285,7 +299,8 @@ export const POPULAR: MedicineMiniItem[] = [
     price: 138,
     rating: 4.8,
     reviewsCount: 154,
-    image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=400&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=400&auto=format&fit=crop',
     category: 'Травлення',
   },
 ];

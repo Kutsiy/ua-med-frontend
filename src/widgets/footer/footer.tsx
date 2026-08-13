@@ -13,7 +13,12 @@ function getLinkHref(linkName: string): string {
   if (nameLower.includes('ліків') || nameLower.includes('medicine')) {
     return '/catalog?tab=medicines';
   }
-  if (nameLower.includes('лікарі') || nameLower.includes('doctor') || nameLower.includes('клініки') || nameLower.includes('clinic')) {
+  if (
+    nameLower.includes('лікарі') ||
+    nameLower.includes('doctor') ||
+    nameLower.includes('клініки') ||
+    nameLower.includes('clinic')
+  ) {
     return '/catalog?tab=doctors';
   }
   if (nameLower.includes('про') || nameLower.includes('about')) {
@@ -77,9 +82,7 @@ export function Footer() {
             <Link href="/">
               <Logo>Ua Med</Logo>
             </Link>
-            <p className="mt-4 max-w-xs text-sm text-footer-foreground">
-              {t('description')}
-            </p>
+            <p className="mt-4 max-w-xs text-sm text-footer-foreground">{t('description')}</p>
           </div>
 
           {colKeys.map((colKey) => (

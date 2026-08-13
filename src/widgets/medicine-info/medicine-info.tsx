@@ -43,9 +43,7 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
     <section className="mt-12 rounded-2xl border border-border bg-card p-6 shadow-xs">
       <div className="flex items-center gap-2 border-b border-border pb-4">
         <FileText className="h-5 w-5 text-brand-green" />
-        <h2 className="text-xl font-extrabold text-foreground tracking-tight">
-          {t('title')}
-        </h2>
+        <h2 className="text-xl font-extrabold text-foreground tracking-tight">{t('title')}</h2>
       </div>
 
       <div className="mt-5 border-b border-border pb-4">
@@ -89,13 +87,17 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
         {activeTab === 'dosage' && (
           <div className="space-y-4 animate-in fade-in-50 duration-200">
             <div>
-              <h3 className="text-sm font-bold text-foreground mb-1">{t('headings.dosageRegimen')}</h3>
+              <h3 className="text-sm font-bold text-foreground mb-1">
+                {t('headings.dosageRegimen')}
+              </h3>
               <p className="text-xs text-foreground/90 leading-relaxed rounded-xl bg-accent/30 p-4 border border-border/50">
                 {medicine.dosageRegimen || medicine.dosageAndAdministration}
               </p>
             </div>
             <div>
-              <h3 className="text-sm font-bold text-foreground mb-1">{t('headings.applicationMethod')}</h3>
+              <h3 className="text-sm font-bold text-foreground mb-1">
+                {t('headings.applicationMethod')}
+              </h3>
               <p className="text-xs text-foreground/90 leading-relaxed rounded-xl bg-accent/30 p-4 border border-border/50">
                 {medicine.applicationMethod ||
                   'Приймати внутрішньо, після їжі, запиваючи водою. Не розжовувати. При шлунковому дискомфорті приймати під час їжі.'}
@@ -106,7 +108,9 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
 
         {activeTab === 'contraindications' && (
           <div className="space-y-3 animate-in fade-in-50 duration-200">
-            <h3 className="text-sm font-bold text-rose-600 dark:text-rose-400">{t('headings.contraindications')}</h3>
+            <h3 className="text-sm font-bold text-rose-600 dark:text-rose-400">
+              {t('headings.contraindications')}
+            </h3>
             <ul className="space-y-2 text-xs text-foreground/90">
               {medicine.contraindications.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2 text-rose-600 dark:text-rose-400">
@@ -121,14 +125,18 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
         {activeTab === 'description' && (
           <div className="space-y-4 animate-in fade-in-50 duration-200">
             <div>
-              <h3 className="text-sm font-bold text-foreground mb-1">{t('headings.generalDescription')}</h3>
+              <h3 className="text-sm font-bold text-foreground mb-1">
+                {t('headings.generalDescription')}
+              </h3>
               <p className="text-xs text-foreground/90 leading-relaxed rounded-xl bg-accent/30 p-4 border border-border/50">
                 {medicine.description}
               </p>
             </div>
             {medicine.mechanismOfAction && (
               <div>
-                <h3 className="text-sm font-bold text-foreground mb-1">{t('headings.mechanismOfAction')}</h3>
+                <h3 className="text-sm font-bold text-foreground mb-1">
+                  {t('headings.mechanismOfAction')}
+                </h3>
                 <p className="text-xs text-foreground/90 leading-relaxed rounded-xl bg-accent/30 p-4 border border-border/50">
                   {medicine.mechanismOfAction}
                 </p>
@@ -145,7 +153,8 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
                 <span className="font-bold text-brand-green">{medicine.activeSubstance}</span>
               </p>
               <p>
-                <strong className="text-foreground">{t('labels.atxCode')}</strong> {medicine.atxCode || 'M01AE01'}
+                <strong className="text-foreground">{t('labels.atxCode')}</strong>{' '}
+                {medicine.atxCode || 'M01AE01'}
               </p>
               {medicine.pharmaGroup && (
                 <p>
@@ -159,12 +168,16 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
 
         {activeTab === 'warnings' && (
           <div className="space-y-3 animate-in fade-in-50 duration-200">
-            <h3 className="text-sm font-bold text-amber-600 dark:text-amber-400">{t('headings.warnings')}</h3>
+            <h3 className="text-sm font-bold text-amber-600 dark:text-amber-400">
+              {t('headings.warnings')}
+            </h3>
             <ul className="space-y-2 text-xs text-foreground/90">
-              {(medicine.warnings || [
-                'З обережністю застосовувати у пацієнтів із захворюваннями шлунково-кишкового тракту.',
-                'Побічні ефекти можна мінімізувати шляхом прийому найменшої ефективної дози.',
-              ]).map((item, idx) => (
+              {(
+                medicine.warnings || [
+                  'З обережністю застосовувати у пацієнтів із захворюваннями шлунково-кишкового тракту.',
+                  'Побічні ефекти можна мінімізувати шляхом прийому найменшої ефективної дози.',
+                ]
+              ).map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2">
                   <AlertTriangle className="h-4 w-4 shrink-0 text-amber-500 mt-0.5" />
                   <span>{item}</span>
@@ -247,7 +260,8 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
           <div className="space-y-3 text-xs animate-in fade-in-50 duration-200">
             <div className="rounded-xl bg-accent/30 p-4 border border-border/50 space-y-2">
               <p>
-                <strong className="text-foreground">{t('labels.storageTemp')}</strong> {medicine.storageTemp}
+                <strong className="text-foreground">{t('labels.storageTemp')}</strong>{' '}
+                {medicine.storageTemp}
               </p>
               <p>
                 <strong className="text-foreground">{t('labels.shelfLife')}</strong>{' '}
@@ -261,10 +275,12 @@ export function MedicineInfo({ medicine = MEDICINE }: MedicineInfoProps) {
           <div className="space-y-3 text-xs animate-in fade-in-50 duration-200">
             <div className="rounded-xl bg-accent/30 p-4 border border-border/50 space-y-2">
               <p>
-                <strong className="text-foreground">{t('labels.manufacturer')}</strong> {medicine.manufacturer}
+                <strong className="text-foreground">{t('labels.manufacturer')}</strong>{' '}
+                {medicine.manufacturer}
               </p>
               <p>
-                <strong className="text-foreground">{t('labels.country')}</strong> {medicine.country}
+                <strong className="text-foreground">{t('labels.country')}</strong>{' '}
+                {medicine.country}
               </p>
               <p>
                 <strong className="text-foreground">{t('labels.registration')}</strong>{' '}

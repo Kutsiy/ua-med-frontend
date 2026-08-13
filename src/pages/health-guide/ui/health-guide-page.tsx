@@ -5,7 +5,7 @@ import { Search, HeartPulse, ShieldPlus, Pill } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/src/shared/ui';
 import PageHeader from '@/src/widgets/catalog-page-header/catalog-page-header';
-import ArticleCard, { ArticleItem } from './article-card';
+import { ArticleCard, ArticleItem } from './article-card';
 
 const CATEGORIES = [
   { key: 'Усі', icon: HeartPulse },
@@ -85,7 +85,7 @@ export function HealthGuidePage() {
         (a) =>
           a.title.toLowerCase().includes(q) ||
           a.excerpt.toLowerCase().includes(q) ||
-          a.category.toLowerCase().includes(q)
+          a.category.toLowerCase().includes(q),
       );
     }
     return list;
@@ -159,4 +159,3 @@ export function HealthGuidePage() {
     </div>
   );
 }
-
