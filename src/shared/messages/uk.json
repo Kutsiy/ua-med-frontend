@@ -1,13 +1,563 @@
 {
   "Header": {
-    "catalog": "Каталог",
-    "services": "Сервіси"
+  "catalog": "Каталог",
+  "services": "Послуги",
+  "login": "Увійти",
+  "register": "Зареєструватись",
+  "city": "Одеса"
+},
+  "ChooseCity": {
+    "title": "Оберіть місто",
+    "placeholder": "Вкажіть назву міста/населеного пункту",
+    "cities": {
+      "kyiv": "Київ",
+      "dnipro": "Дніпро",
+      "kropyvnytskyi": "Кропивницький",
+      "odesa": "Одеса",
+      "bilaTserkva": "Біла Церква",
+      "lviv": "Львів",
+      "kharkiv": "Харків"
+    }
   },
+"Search": {
+  "placeholder": "Назва ліків, клінік або послуг",
+  "button": "Знайти"
+},
   "LocalSwitcher": {
-    "label": "Лейбл",
-    "locale": "{locale, select, uk {Українська} en {Англійська} other {Невідомо}}"
+    "label": "Label",
+    "locale": "{locale, select, uk {Українська} en {English} other {Unknown}}"
   },
   "LocaleLayout": {
     "title": "UaMed"
+  },
+  "Hero": {
+    "stats": "Понад 6 000 аптек та 12 000 лікарів по Україні",
+    "title": "Знайдіть ліки або аптеку поруч",
+    "subtitle": "Порівнюйте ціни, перевіряйте наявність і бронюйте онлайн",
+    "badgeMedicines": "Ліки",
+    "badgePharmacies": "Аптеки",
+    "badgeDoctors": "Лікарі",
+    "badgeClinics": "Клініки",
+    "badgeServices": "Послуги"
+  },
+  "PopularSearches": {
+    "title": "Популярні запити",
+    "chips": {
+      "nurofen": "Нурофен",
+      "paracetamol": "Парацетамол",
+      "familyDoctor": "Сімейний лікар",
+      "dentist": "Стоматолог",
+      "cardiologist": "Кардіолог",
+      "tests": "Аналізи",
+      "vitaminD": "Вітамін D",
+      "ultrasound": "УЗД"
+    }
+  },
+  "MedicinePreview": {
+    "title": "Наявність ліків",
+    "subtitle": "Порівняйте ціни в аптеках вашого міста",
+    "allMedicines": "Усі ліки",
+    "from": "від",
+    "pharmacies": "{count} аптек",
+    "findInPharmacies": "Знайти в аптеках",
+    "medicines": {
+      "nurofen": {
+        "name": "Нурофен",
+        "form": "Таблетки, 200 мг, №24"
+      },
+      "paracetamol": {
+        "name": "Парацетамол",
+        "form": "Таблетки, 500 мг, №10"
+      },
+      "amoxil": {
+        "name": "Амоксил",
+        "form": "Капсули, 500 мг, №20"
+      },
+      "vitaminD3": {
+        "name": "Вітамін D3",
+        "form": "Краплі, 4000 МО, 10 мл"
+      }
+    }
+  },
+  "NearbyPharmacies": {
+    "title": "Аптеки поруч",
+    "subtitle": "Найближчі аптеки з наявними ліками",
+    "allPharmacies": "Усі аптеки",
+    "open": "Відчинено",
+    "closed": "Зачинено",
+    "view": "Переглянути",
+    "pharmaciesList": {
+      "health": {
+        "name": "Аптека Здоров’я",
+        "address": "вул. Хрещатик, 22",
+        "hours": "08:00 – 22:00",
+        "distance": "0,4 км"
+      },
+      "wishHealth": {
+        "name": "Бажаємо Здоров’я",
+        "address": "просп. Перемоги, 45",
+        "hours": "24 години",
+        "distance": "0,9 км"
+      },
+      "goodDay": {
+        "name": "Аптека Доброго Дня",
+        "address": "вул. Велика Васильківська, 7",
+        "hours": "09:00 – 21:00",
+        "distance": "1,3 км"
+      }
+    }
+  },
+  "DoctorsToday": {
+    "title": "Лікарі, доступні сьогодні",
+    "subtitle": "Запишіться на прийом онлайн у кілька кліків",
+    "allDoctors": "Усі лікарі",
+    "reviews": "({count} відгуків)",
+    "todayAt": "Сьогодні, {time}",
+    "book": "Записатись",
+    "doctorsList": {
+      "olena": {
+        "name": "Олена Ковальчук",
+        "specialty": "Сімейний лікар",
+        "experience": "12 років досвіду",
+        "clinic": "Медичний центр «Оберіг»",
+        "initials": "ОК"
+      },
+      "andriy": {
+        "name": "Андрій Мельник",
+        "specialty": "Кардіолог",
+        "experience": "18 років досвіду",
+        "clinic": "Клініка «Добробут»",
+        "initials": "АМ"
+      },
+      "iryna": {
+        "name": "Ірина Шевченко",
+        "specialty": "Стоматолог",
+        "experience": "9 років досвіду",
+        "clinic": "Стоматологія «Люмі-Дент»",
+        "initials": "ІШ"
+      }
+    }
+  },
+  "HowItWorks": {
+    "title": "Як це працює",
+    "subtitle": "Чотири прості кроки до потрібної медичної допомоги",
+    "steps": {
+      "find": {
+        "title": "Знайдіть",
+        "text": "Введіть назву ліків, лікаря, клініку або послугу у вашому місті."
+      },
+      "compare": {
+        "title": "Порівняйте",
+        "text": "Перегляньте ціни, наявність, рейтинги та відгуки в одному місці."
+      },
+      "book": {
+        "title": "Забронюйте або запишіться",
+        "text": "Зарезервуйте ліки в аптеці чи запишіться на прийом онлайн."
+      },
+      "receive": {
+        "title": "Отримайте послугу",
+        "text": "Заберіть замовлення або відвідайте лікаря у зручний для вас час."
+      }
+    }
+  },
+  "Footer": {
+    "description": "Ua Med — платформа для пошуку ліків, аптек, лікарів та клінік по всій Україні. Порівнюйте ціни, перевіряйте наявність і бронюйте онлайн.",
+    "phone": "0 800 00 00 00",
+    "email": "support@uamed.ua",
+    "location": "Київ, Україна",
+    "rights": "© {year} Ua Med. Усі права захищено.",
+    "columns": {
+      "services": {
+        "title": "Сервіси",
+        "links": ["Пошук ліків", "Аптеки", "Лікарі", "Клініки", "Онлайн-запис"]
+      },
+      "company": {
+        "title": "Компанія",
+        "links": ["Про Ua Med", "Партнерам", "Вакансії", "Блог", "Контакти"]
+      },
+      "help": {
+        "title": "Довідка",
+        "links": ["Як це працює", "Часті питання", "Умови користування", "Політика конфіденційності"]
+      }
+    }
+  },
+  "Catalog": {
+    "title": "Каталог товарів",
+    "subtitle": "Порівнюйте ціни, перевіряйте наявність та обирайте фахівців у вашому місті",
+    "crumbs": {
+      "home": "Головна",
+      "catalog": "Каталог"
+    },
+    "tabs": {
+      "medicines": "Ліки",
+      "doctors": "Лікарі",
+      "pharmacies": "Аптеки"
+    },
+    "filters": "Фільтри",
+    "activeFilters": "Активні фільтри:",
+    "reset": "Скинути",
+    "resetAll": "Скинути все",
+    "showMore": "Показати ще (+{count})",
+    "showLess": "Згорнути",
+    "clearFilters": "Скинути фільтри",
+    "clearSearch": "Очистити пошук",
+    "found": "Знайдено:",
+    "nothingFoundTitle": "Нічого не знайдено",
+    "nothingFoundSubtitle": "Спробуйте змінити запит або скинути частину фільтрів, щоб розширити результати.",
+    "showResults": "Показати ({count})",
+    "searchFilterPlaceholder": "Пошук...",
+    "priceFrom": "Ціна від",
+    "priceLabel": "ЦІНА",
+    "details": "Деталі",
+    "consultationFrom": "Консультація від",
+    "pharmaciesCount": "{count} аптек",
+    "outOfStock": "Немає в наявності",
+    "findInPharmacies": "Знайти в аптеках",
+    "book": "Записатись",
+    "experienceYears": "{years} років досвіду",
+    "reviewsCount": "({count} відгуків)",
+    "searchQueryLabel": "Пошук: \"{query}\"",
+    "fromText": "від",
+    "toText": "до",
+    "search": {
+      "medicines": "Назва ліків або діюча речовина...",
+      "doctors": "Пошук лікаря, спеціальності або клініки...",
+      "pharmacies": "Назва аптеки, мережа або район..."
+    },
+    "sorts": {
+      "relevance": "За релевантністю",
+      "popular": "За популярністю",
+      "price_asc": "Найдешевші",
+      "price_desc": "Найдорожчі",
+      "rating": "Найвищий рейтинг",
+      "nearest": "Найближчі",
+      "alphabet": "За алфавітом",
+      "reviews": "За кількістю відгуків",
+      "experience": "За досвідом",
+      "earliest": "Найближчий прийом"
+    },
+    "filterLabels": {
+      "category": "Категорія",
+      "availability": "Наявність",
+      "price": "Ціна",
+      "doctorPrice": "Вартість прийому, ₴",
+      "manufacturer": "Виробник",
+      "country": "Країна виробництва",
+      "form": "Форма випуску",
+      "dosage": "Дозування",
+      "specialty": "Спеціальність",
+      "availableToday": "Доступні сьогодні",
+      "chain": "Мережа аптек",
+      "service": "Послуги",
+      "city": "Місто",
+      "district": "Район",
+      "distance": "Відстань",
+      "rating": "Рейтинг",
+      "reviews": "Кількість відгуків"
+    },
+    "pharmacyCard": {
+      "district": "{district} район",
+      "open": "Відкрито",
+      "closed": "Зачинено",
+      "delivery": "Доставка",
+      "booking": "Бронь",
+      "itemsCount": "ТОВАРІВ",
+      "view": "Переглянути"
+    },
+    "options": {
+      "category": {
+        "all": "Всі категорії",
+        "painkillers": "Знеболювальні",
+        "antibiotics": "Антибіотики",
+        "vitamins": "Вітаміни",
+        "flu": "Застуда та грип",
+        "allergy": "Алергія",
+        "cardiology": "Серцево-судинні",
+        "gastro": "Гастроентерологія"
+      },
+      "availability": {
+        "all": "Усі варіанти",
+        "in_stock": "В наявності зараз",
+        "nearby": "Поруч із вами",
+        "bookable": "Можна забронювати",
+        "prescription": "За рецептом",
+        "over_counter": "Без рецепту"
+      },
+      "manufacturer": {
+        "all": "Усі виробники"
+      },
+      "country": {
+        "all": "Усі країни",
+        "Ukraine": "Україна",
+        "Germany": "Німеччина",
+        "France": "Франція",
+        "USA": "США",
+        "India": "Індія",
+        "UK": "Велика Британія",
+        "Slovenia": "Словенія"
+      },
+      "form": {
+        "all": "Усі форми",
+        "tablets": "Таблетки",
+        "capsules": "Капсули",
+        "syrup": "Сироп",
+        "injection": "Ін'єкції",
+        "cream": "Крем",
+        "gel": "Гель",
+        "spray": "Спрей"
+      },
+      "dosage": {
+        "all": "Усі дозування"
+      },
+      "specialty": {
+        "all": "Усі спеціальності",
+        "family": "Сімейний лікар",
+        "cardio": "Кардіолог",
+        "dentist": "Стоматолог",
+        "pediatric": "Педіатр",
+        "neuro": "Невролог"
+      }
+    },
+    "items": {
+      "medicines": {
+        "nurofen": { "name": "Нурофен Express", "form": "Таблетки, 200 мг, №24", "category": "Знеболювальні" },
+        "paracetamol": { "name": "Парацетамол-Дарниця", "form": "Таблетки, 500 мг, №10", "category": "Знеболювальні" },
+        "amoxil": { "name": "Амоксил", "form": "Капсули, 500 мг, №20", "category": "Антибіотики" },
+        "vitaminD3": { "name": "Аквадетрим Вітамін D3", "form": "Краплі, 4000 МО, 10 мл", "category": "Вітаміни" },
+        "analgin": { "name": "Анальгін-Здоров’я", "form": "Таблетки, 500 мг, №10", "category": "Знеболювальні" },
+        "aspirin": { "name": "Аспірин Кардіо", "form": "Таблетки, 100 мг, №28", "category": "Серцево-судинні" },
+        "ascorbic": { "name": "Вітамін C (Аскорбінка)", "form": "Драже, 50 мг, №50", "category": "Вітаміни" },
+        "suprastin": { "name": "Супрастин", "form": "Таблетки, 25 мг, №20", "category": "Алергія" },
+        "loratadine": { "name": "Лоратадин-Здоров’я", "form": "Таблетки, 10 мг, №10", "category": "Алергія" }
+      },
+      "doctors": {
+        "olena": { "name": "Олена Ковальчук", "specialty": "Сімейний лікар", "experience": "12 років досвіду", "clinic": "Медичний центр «Оберіг»", "time": "Сьогодні, 14:30" },
+        "andriy": { "name": "Андрій Мельник", "specialty": "Кардіолог", "experience": "18 років досвіду", "clinic": "Клініка «Добробут»", "time": "Сьогодні, 16:00" },
+        "iryna": { "name": "Ірина Шевченко", "specialty": "Стоматолог", "experience": "9 років досвіду", "clinic": "Стоматологія «Люмі-Дент»", "time": "Сьогодні, 17:15" },
+        "maksym": { "name": "Максим Бойко", "specialty": "Педіатр", "experience": "11 років досвіду", "clinic": "Дитячий центр «Малятко»", "time": "Завтра, 10:00" },
+        "tetyana": { "name": "Тетяна Ткаченко", "specialty": "Невролог", "experience": "15 років досвіду", "clinic": "Медична клініка «Mediker»", "time": "Сьогодні, 18:45" }
+      }
+    }
+  },
+  "MedicineDetails": {
+    "breadcrumbs": {
+      "home": "Головна",
+      "catalog": "Каталог"
+    },
+    "prescription": {
+      "required": "За рецептом",
+      "overCounter": "Без рецепта"
+    },
+    "activeSubstance": "Діюча речовина:",
+    "manufacturer": "Виробник:",
+    "reviewsCount": "({count} відгуків)",
+    "copied": "Скопійовано!",
+    "share": "Поділитися",
+    "favorite": "В обране",
+    "gallery": {
+      "noImage": "Зображення відсутнє",
+      "zoom": "Збільшити зображення",
+      "prev": "Попереднє зображення",
+      "next": "Наступне зображення",
+      "close": "Закрити"
+    },
+    "purchase": {
+      "priceFrom": "Ціна від",
+      "priceTo": "до {price} ₴",
+      "inStock": "В наявності",
+      "dosageForm": "Форма та фасування:",
+      "quantityLabel": "Кількість у замовленні:",
+      "reserveBtn": "Забронювати в аптеці",
+      "reservedBtn": "Заброньовано!",
+      "pharmaciesFound": "Знайдено в {count} аптеках вашого міста",
+      "freePickup": "Безкоштовний самовивіз через 15 хвилин",
+      "courierDelivery": "Можлива кур’єрська доставка від 60 ₴"
+    },
+    "disclaimer": {
+      "title": "Самолікування може бути шкідливим для вашого здоров’я",
+      "text": "Інформація про препарат надана виключно з ознайомчою метою. Перед застосуванням лікарського засобу обов’язково проконсультуйтеся з лікарем та ознайомтеся з офіційною інструкцією."
+    },
+    "priceComparison": {
+      "title": "Наявність та ціни в аптеках",
+      "subtitle": "Порівняйте ціни у {count} перевірених аптеках Одеси для «{name}»",
+      "searchPlaceholder": "Пошук аптеки або вулиці...",
+      "sortBy": "Сортування:",
+      "sortOptions": {
+        "price_asc": "Спочатку найдешевші",
+        "price_desc": "Спочатку найдорожчі",
+        "distance_asc": "Спочатку найближчі",
+        "stock_desc": "За наявністю (найбільше шт)",
+        "is_24h": "Цілодобові 24/7 спочатку",
+        "name_asc": "За назвою (А - Я)"
+      },
+      "filter24h": "Тільки 24/7",
+      "reserve": "Забронювати",
+      "reserved": "Заброньовано",
+      "inStockCount": "Є в наявності ({count}+ шт)",
+      "nothingFound": "Аптек за вашим запитом не знайдено."
+    },
+    "info": {
+      "title": "Медична інструкція",
+      "tabs": {
+        "indications": "Показання",
+        "dosage": "Дозування та спосіб застосування",
+        "contraindications": "Протипоказання",
+        "description": "Опис та механізм дії",
+        "activeSubstance": "Діюча речовина та АТХ",
+        "warnings": "Застереження",
+        "pregnancy": "Вагітність та лактація",
+        "sideEffects": "Побічні реакції",
+        "interactions": "Взаємодія з ліками",
+        "overdose": "Передозування",
+        "storage": "Зберігання та придатність",
+        "manufacturer": "Виробник та реєстрація"
+      },
+      "headings": {
+        "indications": "Показання до застосування:",
+        "dosageRegimen": "Режим дозування:",
+        "applicationMethod": "Спосіб застосування:",
+        "contraindications": "Протипоказання:",
+        "generalDescription": "Загальний опис:",
+        "mechanismOfAction": "Механізм дії:",
+        "warnings": "Особливості застосування та застереження:",
+        "sideEffects": "Можливі побічні реакції:",
+        "interactions": "Взаємодія з іншими лікарськими засобами:",
+        "overdose": "Передозування:",
+        "storage": "Зберігання та термін придатності:",
+        "manufacturer": "Інформація про виробника"
+      },
+      "labels": {
+        "activeSubstance": "Діюча речовина:",
+        "atxCode": "Код АТХ:",
+        "pharmaGroup": "Фармакотерапевтична група:",
+        "pregnancy": "Вагітність:",
+        "breastfeeding": "Годування груддю:",
+        "children": "Діти:",
+        "elderly": "Пацієнти похилого віку:",
+        "storageTemp": "Умови зберігання:",
+        "shelfLife": "Термін придатності:",
+        "manufacturer": "Виробник:",
+        "country": "Країна виробництва:",
+        "registration": "Реєстраційне посвідчення:"
+      },
+      "showMore": "Читати далі",
+      "showLess": "Згорнути"
+    },
+    "characteristics": {
+      "title": "Характеристики",
+      "labels": {
+        "tradeName": "Торгова назва",
+        "manufacturer": "Виробник",
+        "country": "Країна",
+        "atxCode": "Код АТХ",
+        "dosage": "Дозування",
+        "form": "Форма випуску",
+        "package": "Упаковка",
+        "prescription": "За рецептом",
+        "barcode": "Штрихкод"
+      },
+      "prescriptionYes": "Так (за рецептом)",
+      "prescriptionNo": "Ні (без рецепта)"
+    },
+    "sections": {
+      "analogues": {
+        "title": "Аналоги",
+        "subtitle": "Препарати з подібною дією (інші діючі речовини)"
+      },
+      "substitutes": {
+        "title": "Замінники",
+        "subtitle": "Та сама діюча речовина ({substance}), інші виробники"
+      },
+      "related": {
+        "title": "Часто купують разом",
+        "subtitle": "Супутні товари та медичні вироби"
+      },
+      "popular": {
+        "title": "Популярні ліки",
+        "subtitle": "Найчастіше переглядають"
+      }
+    },
+    "reviews": {
+      "title": "Відгуки покупців ({count})",
+      "subtitle": "Реальні відгуки пацієнтів, які купували цей препарат",
+      "addBtn": "Залишити відгук",
+      "basedOn": "на основі {count} оцінок",
+      "verifiedBuyer": "Перевірений покупець",
+      "helpful": "Корисно ({count})",
+      "modal": {
+        "title": "Залишити відгук",
+        "nameLabel": "Ваше ім’я",
+        "namePlaceholder": "Олександр М.",
+        "ratingLabel": "Оцінка",
+        "commentLabel": "Коментар",
+        "commentPlaceholder": "Опишіть ваш досвід використання...",
+        "cancel": "Скасувати",
+        "submit": "Опублікувати"
+      }
+    },
+    "faq": {
+      "title": "Поширені запитання про препарат"
+    },
+    "miniCard": {
+      "details": "Деталі"
+    }
+  },
+  "PharmacyDetails": {
+    "crumbs": {
+      "pharmacies": "Аптеки"
+    },
+    "info": {
+      "openNow": "Відкрито зараз",
+      "closed": "Зачинено",
+      "today": "Сьогодні: {hours}",
+      "reviewsCount": "{count} відгуків"
+    },
+    "map": {
+      "title": "Розташування на карті",
+      "getDirections": "Прокласти маршрут"
+    },
+    "assortment": {
+      "title": "Асортимент ліків",
+      "foundCount": "Знайдено {count} товарів",
+      "searchPlaceholder": "Пошук ліків в цій аптеці...",
+      "details": "Деталі",
+      "inStock": "В наявності",
+      "nothingFound": "Товарів за вашим запитом не знайдено"
+    },
+    "contacts": {
+      "title": "Контакти",
+      "reserveButton": "Забронювати ліки"
+    },
+    "schedule": {
+      "title": "Графік роботи",
+      "more": "Детальніше",
+      "weekdaysHours": "Пн–Пт: 08:00–22:00"
+    }
+  },
+  "DoctorAppointment": {
+    "title": "Запис до лікаря",
+    "subtitle": "Оберіть зручний час та підтвердіть бронювання онлайн",
+    "crumbs": {
+      "doctors": "Лікарі",
+      "booking": "Запис"
+    },
+    "step1": "1. Оберіть дату",
+    "step2": "2. Оберіть час",
+    "step3": "3. Причина візиту та контакти",
+    "reasonPlaceholder": "Коротко опишіть скарги або причину звернення",
+    "namePlaceholder": "Ваше ім'я",
+    "phonePlaceholder": "Номер телефону",
+    "summaryTitle": "Підсумок запису",
+    "doctorLabel": "Лікар",
+    "specialtyLabel": "Спеціальність",
+    "dateLabel": "Дата",
+    "timeLabel": "Час",
+    "priceLabel": "Вартість",
+    "confirmBtn": "Підтвердити запис",
+    "termsNotice": "Натискаючи кнопку, ви погоджуєтесь з умовами",
+    "confirmedTitle": "Запис підтверджено",
+    "confirmedHeader": "Ваш запис прийнято!",
+    "confirmedNotice": "Ми надіслали підтвердження на ваш номер телефону.",
+    "backHome": "Повернутися на головну"
   }
 }

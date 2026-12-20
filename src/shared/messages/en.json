@@ -1,7 +1,27 @@
 {
   "Header": {
     "catalog": "Catalog",
-    "services": "Services"
+    "services": "Services",
+    "login": "Log in",
+    "register": "Sign up",
+    "city": "Odesa"
+  },
+  "ChooseCity": {
+    "title": "Select city",
+    "placeholder": "Enter city/settlement name",
+    "cities": {
+      "kyiv": "Kyiv",
+      "dnipro": "Dnipro",
+      "kropyvnytskyi": "Kropyvnytskyi",
+      "odesa": "Odesa",
+      "bilaTserkva": "Bila Tserkva",
+      "lviv": "Lviv",
+      "kharkiv": "Kharkiv"
+    }
+  },
+  "Search": {
+    "placeholder": "Name of medicines, clinics or services",
+    "button": "Search"
   },
   "LocalSwitcher": {
     "label": "Label",
@@ -9,5 +29,535 @@
   },
   "LocaleLayout": {
     "title": "UaMed"
+  },
+  "Hero": {
+    "stats": "Over 6,000 pharmacies and 12,000 doctors in Ukraine",
+    "title": "Find medicines or a pharmacy nearby",
+    "subtitle": "Compare prices, check availability and book online",
+    "badgeMedicines": "Medicines",
+    "badgePharmacies": "Pharmacies",
+    "badgeDoctors": "Doctors",
+    "badgeClinics": "Clinics",
+    "badgeServices": "Services"
+  },
+  "PopularSearches": {
+    "title": "Popular queries",
+    "chips": {
+      "nurofen": "Nurofen",
+      "paracetamol": "Paracetamol",
+      "familyDoctor": "Family Doctor",
+      "dentist": "Dentist",
+      "cardiologist": "Cardiologist",
+      "tests": "Tests",
+      "vitaminD": "Vitamin D",
+      "ultrasound": "Ultrasound"
+    }
+  },
+  "MedicinePreview": {
+    "title": "Medicine Availability",
+    "subtitle": "Compare prices in pharmacies of your city",
+    "allMedicines": "All medicines",
+    "from": "from",
+    "pharmacies": "{count} pharmacies",
+    "findInPharmacies": "Find in pharmacies",
+    "medicines": {
+      "nurofen": {
+        "name": "Nurofen",
+        "form": "Tablets, 200 mg, No. 24"
+      },
+      "paracetamol": {
+        "name": "Paracetamol",
+        "form": "Tablets, 500 mg, No. 10"
+      },
+      "amoxil": {
+        "name": "Amoxil",
+        "form": "Capsules, 500 mg, No. 20"
+      },
+      "vitaminD3": {
+        "name": "Vitamin D3",
+        "form": "Drops, 4000 IU, 10 ml"
+      }
+    }
+  },
+  "NearbyPharmacies": {
+    "title": "Nearby Pharmacies",
+    "subtitle": "Closest pharmacies with available medicines",
+    "allPharmacies": "All pharmacies",
+    "open": "Open",
+    "closed": "Closed",
+    "view": "View",
+    "pharmaciesList": {
+      "health": {
+        "name": "Health Pharmacy",
+        "address": "22 Khreshchatyk St",
+        "hours": "08:00 – 22:00",
+        "distance": "0.4 km"
+      },
+      "wishHealth": {
+        "name": "We Wish You Health",
+        "address": "45 Peremohy Ave",
+        "hours": "24 hours",
+        "distance": "0.9 km"
+      },
+      "goodDay": {
+        "name": "Good Day Pharmacy",
+        "address": "7 Velyka Vasylkivska St",
+        "hours": "09:00 – 21:00",
+        "distance": "1.3 km"
+      }
+    }
+  },
+  "DoctorsToday": {
+    "title": "Doctors Available Today",
+    "subtitle": "Book an appointment online in a few clicks",
+    "allDoctors": "All doctors",
+    "reviews": "({count} reviews)",
+    "todayAt": "Today, {time}",
+    "book": "Book now",
+    "doctorsList": {
+      "olena": {
+        "name": "Olena Kovalchuk",
+        "specialty": "Family Doctor",
+        "experience": "12 years of experience",
+        "clinic": "Medical Center \"Oberig\"",
+        "initials": "OK"
+      },
+      "andriy": {
+        "name": "Andriy Melnyk",
+        "specialty": "Cardiologist",
+        "experience": "18 years of experience",
+        "clinic": "Clinic \"Dobrobut\"",
+        "initials": "AM"
+      },
+      "iryna": {
+        "name": "Iryna Shevchenko",
+        "specialty": "Dentist",
+        "experience": "9 years of experience",
+        "clinic": "Dentistry \"Lumi-Dent\"",
+        "initials": "IS"
+      }
+    }
+  },
+  "HowItWorks": {
+    "title": "How it works",
+    "subtitle": "Four simple steps to get the medical care you need",
+    "steps": {
+      "find": {
+        "title": "Find",
+        "text": "Enter the name of the medicine, doctor, clinic or service in your city."
+      },
+      "compare": {
+        "title": "Compare",
+        "text": "Compare prices, availability, ratings and reviews in one place."
+      },
+      "book": {
+        "title": "Book or make an appointment",
+        "text": "Reserve medicines in a pharmacy or book an appointment online."
+      },
+      "receive": {
+        "title": "Get the service",
+        "text": "Pick up your order or visit a doctor at your convenience."
+      }
+    }
+  },
+  "Footer": {
+    "description": "Ua Med is a platform for finding medicines, pharmacies, doctors, and clinics throughout Ukraine. Compare prices, check availability, and book online.",
+    "phone": "0 800 00 00 00",
+    "email": "support@uamed.ua",
+    "location": "Kyiv, Ukraine",
+    "rights": "© {year} Ua Med. All rights reserved.",
+    "columns": {
+      "services": {
+        "title": "Services",
+        "links": ["Find Medicines", "Pharmacies", "Doctors", "Clinics", "Online Booking"]
+      },
+      "company": {
+        "title": "Company",
+        "links": ["About Ua Med", "For Partners", "Careers", "Blog", "Contacts"]
+      },
+      "help": {
+        "title": "Help",
+        "links": ["How it Works", "FAQ", "Terms of Use", "Privacy Policy"]
+      }
+    }
+  },
+  "Catalog": {
+    "title": "Product Catalog",
+    "subtitle": "Compare prices, check availability, and choose specialists in your city",
+    "crumbs": {
+      "home": "Home",
+      "catalog": "Catalog"
+    },
+    "tabs": {
+      "medicines": "Medicines",
+      "doctors": "Doctors",
+      "pharmacies": "Pharmacies"
+    },
+    "filters": "Filters",
+    "activeFilters": "Active filters:",
+    "reset": "Reset",
+    "resetAll": "Reset all",
+    "showMore": "Show more (+{count})",
+    "showLess": "Collapse",
+    "clearFilters": "Clear filters",
+    "clearSearch": "Clear search",
+    "found": "Found:",
+    "nothingFoundTitle": "Nothing found",
+    "nothingFoundSubtitle": "Try changing your search query or reset some filters to expand results.",
+    "showResults": "Show ({count})",
+    "searchFilterPlaceholder": "Search...",
+    "priceFrom": "Price from",
+    "priceLabel": "PRICE",
+    "details": "Details",
+    "consultationFrom": "Consultation from",
+    "pharmaciesCount": "{count} pharmacies",
+    "outOfStock": "Out of stock",
+    "findInPharmacies": "Find in pharmacies",
+    "book": "Book",
+    "experienceYears": "{years} years experience",
+    "reviewsCount": "({count} reviews)",
+    "searchQueryLabel": "Search: \"{query}\"",
+    "fromText": "from",
+    "toText": "to",
+    "search": {
+      "medicines": "Medicine name or active substance...",
+      "doctors": "Search doctor, specialty or clinic...",
+      "pharmacies": "Pharmacy name, chain or district..."
+    },
+    "sorts": {
+      "relevance": "By relevance",
+      "popular": "Most popular",
+      "price_asc": "Cheapest first",
+      "price_desc": "Most expensive",
+      "rating": "Highest rating",
+      "nearest": "Nearest",
+      "alphabet": "Alphabetical",
+      "reviews": "Most reviews",
+      "experience": "By experience",
+      "earliest": "Earliest appointment"
+    },
+    "filterLabels": {
+      "category": "Category",
+      "availability": "Availability",
+      "price": "Price",
+      "doctorPrice": "Consultation fee, ₴",
+      "manufacturer": "Manufacturer",
+      "country": "Country of origin",
+      "form": "Dosage form",
+      "dosage": "Dosage",
+      "specialty": "Specialty",
+      "availableToday": "Available today",
+      "chain": "Pharmacy chain",
+      "service": "Services",
+      "city": "City",
+      "district": "District",
+      "distance": "Distance",
+      "rating": "Rating",
+      "reviews": "Reviews count"
+    },
+    "pharmacyCard": {
+      "district": "{district} district",
+      "open": "Open",
+      "closed": "Closed",
+      "delivery": "Delivery",
+      "booking": "Booking",
+      "itemsCount": "ITEMS",
+      "view": "View"
+    },
+    "options": {
+      "category": {
+        "all": "All categories",
+        "painkillers": "Painkillers",
+        "antibiotics": "Antibiotics",
+        "vitamins": "Vitamins",
+        "flu": "Cold & Flu",
+        "allergy": "Allergy",
+        "cardiology": "Cardiovascular",
+        "gastro": "Gastroenterology"
+      },
+      "availability": {
+        "all": "All options",
+        "in_stock": "In stock now",
+        "nearby": "Nearby",
+        "bookable": "Bookable",
+        "prescription": "Prescription",
+        "over_counter": "Over-the-counter"
+      },
+      "manufacturer": {
+        "all": "All manufacturers"
+      },
+      "country": {
+        "all": "All countries",
+        "Ukraine": "Ukraine",
+        "Germany": "Germany",
+        "France": "France",
+        "USA": "USA",
+        "India": "India",
+        "UK": "United Kingdom",
+        "Slovenia": "Slovenia"
+      },
+      "form": {
+        "all": "All forms",
+        "tablets": "Tablets",
+        "capsules": "Capsules",
+        "syrup": "Syrup",
+        "injection": "Injections",
+        "cream": "Cream",
+        "gel": "Gel",
+        "spray": "Spray"
+      },
+      "dosage": {
+        "all": "All dosages"
+      },
+      "specialty": {
+        "all": "All specialties",
+        "family": "Family Doctor",
+        "cardio": "Cardiologist",
+        "dentist": "Dentist",
+        "pediatric": "Pediatrician",
+        "neuro": "Neurologist"
+      }
+    },
+    "items": {
+      "medicines": {
+        "nurofen": { "name": "Nurofen Express", "form": "Tablets, 200 mg, No. 24", "category": "Painkillers" },
+        "paracetamol": { "name": "Paracetamol-Darnytsia", "form": "Tablets, 500 mg, No. 10", "category": "Painkillers" },
+        "amoxil": { "name": "Amoxil", "form": "Capsules, 500 mg, No. 20", "category": "Antibiotics" },
+        "vitaminD3": { "name": "Aquadetrim Vitamin D3", "form": "Drops, 4000 IU, 10 ml", "category": "Vitamins" },
+        "analgin": { "name": "Analgin-Zdorovya", "form": "Tablets, 500 mg, No. 10", "category": "Painkillers" },
+        "aspirin": { "name": "Aspirin Cardio", "form": "Tablets, 100 mg, No. 28", "category": "Cardiovascular" },
+        "ascorbic": { "name": "Vitamin C (Ascorbic acid)", "form": "Dragees, 50 mg, No. 50", "category": "Vitamins" },
+        "suprastin": { "name": "Suprastin", "form": "Tablets, 25 mg, No. 20", "category": "Allergy" },
+        "loratadine": { "name": "Loratadine-Zdorovya", "form": "Tablets, 10 mg, No. 10", "category": "Allergy" }
+      },
+      "doctors": {
+        "olena": { "name": "Olena Kovalchuk", "specialty": "Family Doctor", "experience": "12 years experience", "clinic": "Medical Center \"Oberig\"", "time": "Today, 14:30" },
+        "andriy": { "name": "Andriy Melnyk", "specialty": "Cardiologist", "experience": "18 years experience", "clinic": "Clinic \"Dobrobut\"", "time": "Today, 16:00" },
+        "iryna": { "name": "Iryna Shevchenko", "specialty": "Dentist", "experience": "9 years experience", "clinic": "Dentistry \"Lumi-Dent\"", "time": "Today, 17:15" },
+        "maksym": { "name": "Maksym Boiko", "specialty": "Pediatrician", "experience": "11 years experience", "clinic": "Children's Center \"Malyatko\"", "time": "Tomorrow, 10:00" },
+        "tetyana": { "name": "Tetyana Tkachenko", "specialty": "Neurologist", "experience": "15 years experience", "clinic": "Medical Clinic \"Mediker\"", "time": "Today, 18:45" }
+      }
+    }
+  },
+  "MedicineDetails": {
+    "breadcrumbs": {
+      "home": "Home",
+      "catalog": "Catalog"
+    },
+    "prescription": {
+      "required": "Prescription required",
+      "overCounter": "Over the counter"
+    },
+    "activeSubstance": "Active substance:",
+    "manufacturer": "Manufacturer:",
+    "reviewsCount": "({count} reviews)",
+    "copied": "Copied!",
+    "share": "Share",
+    "favorite": "To favorites",
+    "gallery": {
+      "noImage": "No image available",
+      "zoom": "Zoom image",
+      "prev": "Previous image",
+      "next": "Next image",
+      "close": "Close"
+    },
+    "purchase": {
+      "priceFrom": "Price from",
+      "priceTo": "to {price} ₴",
+      "inStock": "In stock",
+      "dosageForm": "Form & packaging:",
+      "quantityLabel": "Order quantity:",
+      "reserveBtn": "Reserve at pharmacy",
+      "reservedBtn": "Reserved!",
+      "pharmaciesFound": "Found in {count} pharmacies in your city",
+      "freePickup": "Free pickup in 15 minutes",
+      "courierDelivery": "Courier delivery available from 60 ₴"
+    },
+    "disclaimer": {
+      "title": "Self-medication can be harmful to your health",
+      "text": "Information about the medicine is provided for informational purposes only. Before using the medication, be sure to consult a doctor and read the official instructions."
+    },
+    "priceComparison": {
+      "title": "Pharmacy availability and prices",
+      "subtitle": "Compare prices in {count} verified pharmacies in Odesa for \"{name}\"",
+      "searchPlaceholder": "Search pharmacy or street...",
+      "sortBy": "Sort by:",
+      "sortOptions": {
+        "price_asc": "Cheapest first",
+        "price_desc": "Most expensive first",
+        "distance_asc": "Nearest first",
+        "stock_desc": "Highest stock first",
+        "is_24h": "Open 24/7 first",
+        "name_asc": "Alphabetical (A-Z)"
+      },
+      "filter24h": "24/7 Only",
+      "reserve": "Reserve",
+      "reserved": "Reserved",
+      "inStockCount": "In stock ({count}+ pcs)",
+      "nothingFound": "No pharmacies found for your query."
+    },
+    "info": {
+      "title": "Medical Instructions",
+      "tabs": {
+        "indications": "Indications",
+        "dosage": "Dosage & Administration",
+        "contraindications": "Contraindications",
+        "description": "Description & Mechanism",
+        "activeSubstance": "Active Substance & ATC",
+        "warnings": "Precautions",
+        "pregnancy": "Pregnancy & Lactation",
+        "sideEffects": "Side Effects",
+        "interactions": "Drug Interactions",
+        "overdose": "Overdose",
+        "storage": "Storage & Expiration",
+        "manufacturer": "Manufacturer & Registration"
+      },
+      "headings": {
+        "indications": "Indications for use:",
+        "dosageRegimen": "Dosage regimen:",
+        "applicationMethod": "Method of administration:",
+        "contraindications": "Contraindications:",
+        "generalDescription": "General description:",
+        "mechanismOfAction": "Mechanism of action:",
+        "warnings": "Precautions and warnings:",
+        "sideEffects": "Possible side effects:",
+        "interactions": "Interaction with other medications:",
+        "overdose": "Overdose:",
+        "storage": "Storage and shelf life:",
+        "manufacturer": "Manufacturer information"
+      },
+      "labels": {
+        "activeSubstance": "Active substance:",
+        "atxCode": "ATC code:",
+        "pharmaGroup": "Pharmacotherapeutic group:",
+        "pregnancy": "Pregnancy:",
+        "breastfeeding": "Breastfeeding:",
+        "children": "Children:",
+        "elderly": "Elderly patients:",
+        "storageTemp": "Storage conditions:",
+        "shelfLife": "Shelf life:",
+        "manufacturer": "Manufacturer:",
+        "country": "Country of origin:",
+        "registration": "Registration certificate:"
+      },
+      "showMore": "Read more",
+      "showLess": "Collapse"
+    },
+    "characteristics": {
+      "title": "Characteristics",
+      "labels": {
+        "tradeName": "Trade name",
+        "manufacturer": "Manufacturer",
+        "country": "Country",
+        "atxCode": "ATC code",
+        "dosage": "Dosage",
+        "form": "Dosage form",
+        "package": "Packaging",
+        "prescription": "Prescription",
+        "barcode": "Barcode"
+      },
+      "prescriptionYes": "Yes (Prescription required)",
+      "prescriptionNo": "No (Over the counter)"
+    },
+    "sections": {
+      "analogues": {
+        "title": "Analogues",
+        "subtitle": "Drugs with similar action (other active substances)"
+      },
+      "substitutes": {
+        "title": "Substitutes",
+        "subtitle": "Same active substance ({substance}), other manufacturers"
+      },
+      "related": {
+        "title": "Frequently bought together",
+        "subtitle": "Related products and medical supplies"
+      },
+      "popular": {
+        "title": "Popular medicines",
+        "subtitle": "Most frequently viewed"
+      }
+    },
+    "reviews": {
+      "title": "Customer reviews ({count})",
+      "subtitle": "Real patient reviews who purchased this medicine",
+      "addBtn": "Leave a review",
+      "basedOn": "based on {count} ratings",
+      "verifiedBuyer": "Verified buyer",
+      "helpful": "Helpful ({count})",
+      "modal": {
+        "title": "Leave a review",
+        "nameLabel": "Your name",
+        "namePlaceholder": "Alexander M.",
+        "ratingLabel": "Rating",
+        "commentLabel": "Comment",
+        "commentPlaceholder": "Describe your experience...",
+        "cancel": "Cancel",
+        "submit": "Publish"
+      }
+    },
+    "faq": {
+      "title": "Frequently Asked Questions about the medicine"
+    },
+    "miniCard": {
+      "details": "Details"
+    }
+  },
+  "PharmacyDetails": {
+    "crumbs": {
+      "pharmacies": "Pharmacies"
+    },
+    "info": {
+      "openNow": "Open now",
+      "closed": "Closed",
+      "today": "Today: {hours}",
+      "reviewsCount": "{count} reviews"
+    },
+    "map": {
+      "title": "Location on map",
+      "getDirections": "Get directions"
+    },
+    "assortment": {
+      "title": "Available medicines",
+      "foundCount": "{count} items found",
+      "searchPlaceholder": "Search medicines in this pharmacy...",
+      "details": "Details",
+      "inStock": "In stock",
+      "nothingFound": "No medicines found matching your search"
+    },
+    "contacts": {
+      "title": "Contacts",
+      "reserveButton": "Reserve medicines"
+    },
+    "schedule": {
+      "title": "Working hours",
+      "more": "More details",
+      "weekdaysHours": "Mon–Fri: 08:00–22:00"
+    }
+  },
+  "DoctorAppointment": {
+    "title": "Doctor Appointment",
+    "subtitle": "Choose a convenient time and confirm your booking online",
+    "crumbs": {
+      "doctors": "Doctors",
+      "booking": "Booking"
+    },
+    "step1": "1. Select date",
+    "step2": "2. Select time",
+    "step3": "3. Reason for visit & contact info",
+    "reasonPlaceholder": "Briefly describe complaints or reason for visit",
+    "namePlaceholder": "Your name",
+    "phonePlaceholder": "Phone number",
+    "summaryTitle": "Booking Summary",
+    "doctorLabel": "Doctor",
+    "specialtyLabel": "Specialty",
+    "dateLabel": "Date",
+    "timeLabel": "Time",
+    "priceLabel": "Price",
+    "confirmBtn": "Confirm Appointment",
+    "termsNotice": "By clicking the button, you agree to the terms",
+    "confirmedTitle": "Appointment Confirmed",
+    "confirmedHeader": "Your appointment is confirmed!",
+    "confirmedNotice": "We sent a confirmation to your phone number.",
+    "backHome": "Return to Home Page"
   }
 }
